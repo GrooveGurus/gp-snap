@@ -1,0 +1,279 @@
+// GP-Snap site: pick a version, check the official firmware and build the release in the browser.
+// Plain JavaScript, no framework. Patch format 1: see apply.py.
+"use strict";
+
+const TEXT = {
+  "en": {
+    navAbout: "About GP-Snap", navFaq: "FAQ",
+    badge: "INDEPENDENT PROJECT · NOT AFFILIATED WITH VALETON",
+    noticeTitle: "Before you install",
+    noticeText: "Every version is tested before it gets here, and its card shows where: on the emulator and on the GP-200. Since GP-Snap is an independent project, we can't foresee every way the pedal is used, so the choice to install is yours. And you can go back to the official firmware anytime.",
+    titleLine1: "Build your", titleLine2: "GP-Snap",
+    lead: "Pick a version, add Valeton's official firmware, and your browser prepares the file for your GP-200. Nothing is uploaded: it all happens on your computer.",
+    sectionTitle: "IN THREE <b>STEPS</b>",
+    sectionSub: "The file you download at the end is identical, byte for byte, to the one the team tested.",
+    step1: "Pick a version",
+    step1Help: "Every version says where it was tested: on the emulator and on the GP-200.",
+    step1Patch: "Choose the version's <b>.patch</b> file (gp-snap-…-V182.patch)",
+    step1NoList: "Opened this page from your computer? Choose the .patch file you downloaded from the release page on GitHub.",
+    stable: "RELEASED", prerelease: "TEST BUILD", selected: "SELECTED",
+    onEmulator: "Emulator", onPedal: "Pedal",
+    pedalYes: "Tested on the GP-200 by the team.", pedalNo: "Not yet tested on the GP-200 by the team.",
+    step2: "Add the official firmware",
+    step2Help: "Download GP-200 firmware V1.8.2 from <a href=\"https://www.valeton.net/download/\" target=\"_blank\" rel=\"noopener\">Valeton's website</a> and choose GP-200_USB_Firmware_V1.8.2.bin, unmodified.",
+    step2Drop: "Drop <b>GP-200_USB_Firmware_V1.8.2.bin</b> here or click to choose",
+    step3: "Build and download",
+    step3Help: "The result is checked against the version the team tested before you can download it.",
+    step3Button: "BUILD MY GP-SNAP",
+    checking: "Checking…", building: "BUILDING…",
+    firmwareOk: "✓ Official firmware V1.8.2 recognized.",
+    firmwareWrong: "✗ This is not the expected official firmware. Download V1.8.2 from Valeton again and use the file unmodified.",
+    patchOk: "✓ Ready to build: ", patchError: "✗ Could not read the version: ",
+    done: "✓ Done! Identical to the version the team tested.",
+    download: "DOWNLOAD",
+    flashSteps: ["Turn the GP-200 off and connect it to the computer over USB.", "Enter update mode, as shown in the install guide.", "Open Valeton's official update program and choose this file.", "Don't disconnect until it finishes. Then GLOBAL → About shows the GP-Snap version."],
+    buildError: "✗ Build failed: ",
+    goBack: "<strong>Want to go back to stock?</strong> Flash Valeton's official firmware with the same update program. Always keep a copy of it and back up your presets before flashing.",
+    legal: "GP-Snap and the other Groove Gurus projects are independent and unofficial, with no affiliation with or support from the manufacturers. Valeton and GP-200 are trademarks of Valeton. Flashing modified firmware is at your own risk, with no warranty (GPL-3.0): always keep the original firmware.",
+    signature: "&lt;/&gt; DEVELOPED AND MAINTAINED BY THE", collective: "GROOVE GURUS COLLECTIVE", followUs: "FOLLOW US:",
+    pageTitle: "GP-Snap · Build your firmware",
+  },
+  "pt-BR": {
+    navAbout: "O GP-Snap", navFaq: "FAQ",
+    badge: "PROJETO INDEPENDENTE · SEM VÍNCULO COM A VALETON",
+    noticeTitle: "Antes de instalar",
+    noticeText: "Cada versão é testada antes de chegar aqui, e o cartão mostra onde: no emulador e na GP-200. Como o GP-Snap é um projeto independente, não temos como prever todos os jeitos de usar o pedal, então a decisão de instalar é sua. E dá para voltar ao firmware oficial quando quiser.",
+    titleLine1: "Monte o seu", titleLine2: "GP-Snap",
+    lead: "Escolha a versão, junte o firmware oficial da Valeton e o seu navegador prepara o arquivo para a sua GP-200. Nada é enviado: tudo acontece no seu computador.",
+    sectionTitle: "EM TRÊS <b>PASSOS</b>",
+    sectionSub: "O arquivo que você baixa no fim é idêntico, byte a byte, ao que a equipe testou.",
+    step1: "Escolha a versão",
+    step1Help: "Cada versão diz onde foi testada: no emulador e na GP-200.",
+    step1Patch: "Escolha o arquivo <b>.patch</b> da versão (gp-snap-…-V182.patch)",
+    step1NoList: "Abriu esta página pelo computador? Escolha o arquivo .patch que você baixou da página da release no GitHub.",
+    stable: "LANÇADA", prerelease: "VERSÃO DE TESTE", selected: "ESCOLHIDA",
+    onEmulator: "No emulador", onPedal: "No pedal",
+    pedalYes: "Testada na GP-200 pela equipe.", pedalNo: "Ainda não testada na GP-200 pela equipe.",
+    step2: "Junte o firmware oficial",
+    step2Help: "Baixe o firmware V1.8.2 da GP-200 no <a href=\"https://www.valeton.net/download/\" target=\"_blank\" rel=\"noopener\">site da Valeton</a> e escolha o arquivo GP-200_USB_Firmware_V1.8.2.bin, sem modificar.",
+    step2Drop: "Arraste o <b>GP-200_USB_Firmware_V1.8.2.bin</b> para cá ou clique para escolher",
+    step3: "Monte e baixe",
+    step3Help: "O resultado é conferido com a versão que a equipe testou antes de você poder baixar.",
+    step3Button: "MONTAR MEU GP-SNAP",
+    checking: "Conferindo…", building: "MONTANDO…",
+    firmwareOk: "✓ Firmware oficial V1.8.2 reconhecido.",
+    firmwareWrong: "✗ Este não é o firmware oficial esperado. Baixe a V1.8.2 da Valeton de novo e use o arquivo sem modificar.",
+    patchOk: "✓ Pronto para montar: ", patchError: "✗ Não deu para ler a versão: ",
+    done: "✓ Pronto! Idêntico à versão testada pela equipe.",
+    download: "BAIXAR",
+    flashSteps: ["Desligue a GP-200 e ligue-a ao computador pelo cabo USB.", "Entre no modo de atualização, como mostra o guia de instalação.", "Abra o programa oficial de atualização da Valeton e escolha este arquivo.", "Não desconecte até terminar. Depois, GLOBAL → About mostra a versão do GP-Snap."],
+    buildError: "✗ Não deu para montar: ",
+    goBack: "<strong>Quer voltar ao original?</strong> Grave o firmware oficial da Valeton pelo mesmo programa de atualização. Guarde sempre uma cópia dele e faça backup dos seus presets antes de gravar.",
+    legal: "O GP-Snap e os outros projetos da Groove Gurus são independentes e não oficiais, sem vínculo nem apoio dos fabricantes. Valeton e GP-200 são marcas da Valeton. Gravar firmware modificado é por sua conta e risco, sem garantia (GPL-3.0): guarde sempre o firmware original.",
+    signature: "&lt;/&gt; DESENVOLVIDO E MANTIDO PELO", collective: "COLETIVO GROOVE GURUS", followUs: "NOS ACOMPANHE:",
+    pageTitle: "GP-Snap · Monte o seu firmware",
+  },
+};
+
+const $ = (id) => document.getElementById(id);
+// English by default; Portuguese when the browser (or a previous choice) says so.
+let lang = (localStorage.getItem("gpsnap-lang") || navigator.language || "en").toLowerCase().startsWith("pt") ? "pt-BR" : "en";
+let catalog = null;      // versions.json
+let selected = null;     // the chosen entry of catalog.versions
+let patch = null;        // {header, body, start} of the loaded patch
+let firmware = null;     // ArrayBuffer of the checked official firmware
+let downloadUrl = null;
+
+const t = (key) => TEXT[lang][key];
+const localized = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] || v.en || v["pt-BR"] : v);
+const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function formatDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });
+}
+
+function applyLanguage() {
+  document.documentElement.lang = lang;
+  document.title = t("pageTitle");
+  document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = t(el.dataset.t); });
+  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  renderVersions();
+  if (patch) setStatus("patch-status", "ok", t("patchOk") + escapeHtml(patch.header.about || patch.header.version));
+  if (firmware) setStatus("firmware-status", "ok", t("firmwareOk"));
+}
+
+async function sha256(buf) {
+  const h = await crypto.subtle.digest("SHA-256", buf);
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function setStatus(id, kind, html) {
+  const el = $(id);
+  el.hidden = false;
+  el.className = "status " + (kind || "");
+  el.innerHTML = html;
+}
+
+async function readPatch(buf) {
+  const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream("deflate"));
+  const body = new Uint8Array(await new Response(stream).arrayBuffer());
+  if (String.fromCharCode(...body.slice(0, 4)) !== "GSP1") throw new Error("not a GP-Snap patch");
+  const n = new DataView(body.buffer).getUint32(4, true);
+  const header = JSON.parse(new TextDecoder().decode(body.slice(8, 8 + n)));
+  if (header.format !== 1) throw new Error("format " + header.format);
+  return { header, body, start: 8 + n };
+}
+
+// COPY (0): bytes from the official firmware · DATA (1): new bytes from the patch.
+function buildRelease(p, official) {
+  const out = new Uint8Array(p.header.package.size);
+  const src = new Uint8Array(official);
+  const view = new DataView(p.body.buffer);
+  let i = p.start, w = 0;
+  while (i < p.body.length) {
+    const op = p.body[i];
+    if (op === 0) {
+      const from = view.getUint32(i + 1, true), n = view.getUint32(i + 5, true);
+      out.set(src.subarray(from, from + n), w); w += n; i += 9;
+    } else if (op === 1) {
+      const n = view.getUint32(i + 1, true);
+      out.set(p.body.subarray(i + 5, i + 5 + n), w); w += n; i += 5 + n;
+    } else throw new Error("op " + op);
+  }
+  if (w !== out.length) throw new Error("size " + w);
+  return out;
+}
+
+function renderVersions() {
+  if (!catalog) return;
+  const box = $("versions");
+  box.innerHTML = "";
+  for (const v of catalog.versions) {
+    const highlights = localized(v.highlights) || [];
+    const card = document.createElement("label");
+    card.className = "card";
+    card.innerHTML = `<input type="radio" name="version" value="${escapeHtml(v.version)}">
+      <div class="card-head">
+        <span class="version">GP-Snap ${escapeHtml(v.version)}${v.name ? " · " + escapeHtml(v.name) : ""}</span>
+        <span class="date">${formatDate(v.date)}</span>
+        <span class="tag selected">${t("selected")}</span>
+        <span class="tag ${v.prerelease ? "pre" : "stable"}">${t(v.prerelease ? "prerelease" : "stable")}</span>
+      </div>
+      ${localized(v.title) ? `<h4>${escapeHtml(localized(v.title))}</h4>` : ""}
+      ${highlights.length ? `<ul>${highlights.map((h) => `<li><img src="assets/topic-icon.svg" alt=""><span>${escapeHtml(h)}</span></li>`).join("")}</ul>` : ""}
+      <dl>
+        <div><dt>${t("onEmulator")}</dt><dd>${escapeHtml(localized(v.emulator) || "—")}</dd></div>
+        <div><dt>${t("onPedal")}</dt><dd class="${v.pedal ? "ok" : "pending"}">${t(v.pedal ? "pedalYes" : "pedalNo")}</dd></div>
+      </dl>`;
+    const input = card.querySelector("input");
+    if (selected && selected.version === v.version) input.checked = true;
+    input.addEventListener("change", () => selectVersion(v));
+    box.appendChild(card);
+  }
+}
+
+function updateSteps() {
+  $("step-firmware").classList.toggle("disabled", !patch);
+  $("step-build").classList.toggle("disabled", !(patch && firmware));
+  $("build").disabled = !(patch && firmware);
+}
+
+function clearResult() {
+  $("result").hidden = true;
+  if (downloadUrl) { URL.revokeObjectURL(downloadUrl); downloadUrl = null; }
+}
+
+async function usePatch(buf, expectedSha) {
+  patch = null; clearResult(); updateSteps();
+  setStatus("patch-status", "", t("checking"));
+  try {
+    if (expectedSha && (await sha256(buf)) !== expectedSha) throw new Error("sha256");
+    patch = await readPatch(buf);
+    setStatus("patch-status", "ok", t("patchOk") + escapeHtml(patch.header.about || patch.header.version));
+    if (firmware && (await sha256(firmware)) !== patch.header.original.sha256) {
+      firmware = null;
+      setStatus("firmware-status", "error", t("firmwareWrong"));
+    }
+  } catch (e) {
+    setStatus("patch-status", "error", t("patchError") + escapeHtml(e.message));
+  }
+  updateSteps();
+}
+
+async function selectVersion(v) {
+  selected = v;
+  try {
+    const r = await fetch(v.patch, { cache: "no-cache" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    await usePatch(await r.arrayBuffer(), v.patch_sha256);
+  } catch (e) {
+    setStatus("patch-status", "error", t("patchError") + escapeHtml(e.message));
+  }
+}
+
+async function useFirmware(file) {
+  firmware = null; clearResult(); updateSteps();
+  setStatus("firmware-status", "", t("checking"));
+  const buf = await file.arrayBuffer();
+  const h = await sha256(buf);
+  const expected = patch ? patch.header.original.sha256 : catalog && catalog.original.sha256;
+  if (h === expected) {
+    firmware = buf;
+    setStatus("firmware-status", "ok", t("firmwareOk"));
+  } else {
+    setStatus("firmware-status", "error", `${t("firmwareWrong")}<code>sha256 ${h}</code>`);
+  }
+  updateSteps();
+}
+
+function dropzone(zoneId, inputId, onFile) {
+  const zone = $(zoneId), input = $(inputId);
+  input.addEventListener("change", () => input.files[0] && onFile(input.files[0]));
+  zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("dragging"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("dragging"));
+  zone.addEventListener("drop", (e) => {
+    e.preventDefault(); zone.classList.remove("dragging");
+    e.dataTransfer.files[0] && onFile(e.dataTransfer.files[0]);
+  });
+}
+
+$("build").addEventListener("click", async () => {
+  const button = $("build"), result = $("result");
+  button.disabled = true; button.textContent = t("building"); clearResult();
+  try {
+    const out = buildRelease(patch, firmware);
+    if ((await sha256(out)) !== patch.header.package.sha256) throw new Error("sha256");
+    const name = `${patch.header.mod || "gp-snap"}-${patch.header.version}-V182.bin`;
+    downloadUrl = URL.createObjectURL(new Blob([out], { type: "application/octet-stream" }));
+    result.innerHTML = `<div class="status ok">${t("done")}</div>
+      <a class="btn-primary download" href="${downloadUrl}" download="${escapeHtml(name)}">${t("download")} ${escapeHtml(name)}</a>
+      <ol>${t("flashSteps").map((s) => `<li>${s}</li>`).join("")}</ol>`;
+  } catch (e) {
+    result.innerHTML = `<div class="status error">${t("buildError")}${escapeHtml(e.message)}</div>`;
+  }
+  result.hidden = false;
+  button.textContent = t("step3Button"); button.disabled = false;
+});
+
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+  lang = b.dataset.lang; localStorage.setItem("gpsnap-lang", lang); applyLanguage();
+}));
+dropzone("firmware-drop", "firmware-file", useFirmware);
+dropzone("patch-drop", "patch-file", async (f) => { selected = null; await usePatch(await f.arrayBuffer(), null); });
+
+(async () => {
+  applyLanguage();
+  try {
+    const r = await fetch("versions.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error();
+    catalog = await r.json();
+    if (catalog.versions.length) {      // the newest released version comes preselected
+      selected = catalog.versions.find((v) => !v.prerelease) || catalog.versions[0];
+      renderVersions(); selectVersion(selected);
+    }
+  } catch {
+    $("no-list").hidden = false;
+    setStatus("patch-status", "", t("step1NoList"));
+  }
+})();

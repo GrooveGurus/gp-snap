@@ -1,0 +1,24 @@
+name: Idea · Ideia
+description: Suggest something new for GP-Snap · Sugira algo novo para o GP-Snap
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what you want to do with the pedal, more than the solution.
+        Conte o que você quer fazer com o pedal, mais do que a solução.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to do? · O que você quer fazer?
+      placeholder: "On stage, I want to… · No palco, eu quero…"
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today? · Como você faz hoje?
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea (optional) · Sua ideia (opcional)

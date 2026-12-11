@@ -1,0 +1,59 @@
+name: Bug
+description: Something on the pedal doesn't work as expected · Algo no pedal não funciona como esperado
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! English or Portuguese, whichever you prefer.
+        Obrigado por reportar! Português ou inglês, como preferir.
+  - type: input
+    id: version
+    attributes:
+      label: Version (GLOBAL → About) · Versão
+      placeholder: GP-Snap 1.0.0 V1.8.2
+    validations:
+      required: true
+  - type: dropdown
+    id: built
+    attributes:
+      label: How did you build it? · Como você montou?
+      options:
+        - Site (groovegurus.github.io/gp-snap)
+        - apply.py
+    validations:
+      required: true
+  - type: input
+    id: preset
+    attributes:
+      label: Preset and scene · Preset e cena
+      placeholder: "02-B, scene C · cena C"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · Passos para repetir
+      description: One per line, starting from the pedal powered on · Um por linha, a partir do pedal ligado
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you expected and what happened · O que você esperava e o que aconteceu
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Photo or video of the display · Foto ou vídeo do visor
+      description: Drag files here · Arraste os arquivos para cá
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks · Conferências
+      options:
+        - label: I searched the issues and the FAQ · Procurei nas issues e no FAQ
+          required: true
