@@ -1,0 +1,27 @@
+{
+  "mod": "gp-snap",
+  "version": "1.0.0",
+  "about": "GP-Snap 1.0.0 V1.8.2",
+  "date": "2026-11-27",
+  "firmware": "V182",
+  "original": {
+    "file": "GP-200_USB_Firmware_V1.8.2.bin",
+    "sha256": "c368618773097b07c556c951eb10792f9d57be929323366648eb6e083d0d23af",
+    "size": 6452728
+  },
+  "package": {
+    "sha256": "22e874d4c90a6bc4824dfbc21dcbedd69f9e1f40fd6e710b437b2ae8c118a35d",
+    "size": 6610560
+  },
+  "patch": {
+    "file": "gp-snap-1.0.0-V182.patch",
+    "sha256": "b90c3f8d8a75e20e74b9ca8f5c5dd65e361dfe1b308bfb9753f97d5f7da7991c",
+    "size": 145474,
+    "format": 1
+  },
+  "credits": "coletivo Groove Gurus",
+  "validation": {
+    "emulator": "ok",
+    "pedal": "flashed"
+  }
+}

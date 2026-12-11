@@ -1,0 +1,134 @@
+/* GP-Snap site: the GP-Snap theme of the Groove Gurus website (tema-snap). Plain CSS, no framework. */
+@font-face { font-family: "PJS"; src: url("assets/fonts/PlusJakartaSans-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "PJS"; src: url("assets/fonts/PlusJakartaSans-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "PJS"; src: url("assets/fonts/PlusJakartaSans-SemiBold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "PJS"; src: url("assets/fonts/PlusJakartaSans-ExtraBold.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+:root {
+  --main: #3A3939; --secondary: #2A72EE; --cta: #2A72EE; --ctatext: #FFFFFF;
+  --dark: #1E1E1E; --black: #0E0D0D; --gray: #E3E1E1; --graydark: #C0BCB0; --grayborder: #B9B9B9;
+  --scene-a: #19D3F0; --scene-b: #E040D0; --scene-c: #FFC400; --scene-d: #26E05A;
+  --ok: #236460; --ok-bg: #CEEEE8; --pending: #8B500E; --pending-bg: #F5EBB0; --error: #BC3B16;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "PJS", system-ui, sans-serif; font-weight: 400; color: var(--black); background: #fff; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.scene-stripe { background: linear-gradient(90deg, var(--scene-a) 0 25%, var(--scene-b) 25% 50%, var(--scene-c) 50% 75%, var(--scene-d) 75% 100%); height: 6px; }
+.container { width: 80%; max-width: 72rem; margin: 0 auto; }
+
+/* Hero (website Hero.vue, snap theme, compact) */
+.hero { position: relative; color: #fff;
+  background:
+    radial-gradient(ellipse 45% 55% at 8% 18%, rgba(25, 211, 240, .22), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 92% 22%, rgba(224, 64, 208, .2), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 85% 95%, rgba(255, 196, 0, .14), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 12% 95%, rgba(38, 224, 90, .12), transparent 70%),
+    var(--dark); }
+.hero .scene-stripe { position: absolute; left: 0; right: 0; bottom: 0; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 40px 0; }
+.nav .logo img { width: 176px; display: block; }
+.nav nav { display: flex; align-items: center; gap: 32px; }
+.nav nav a { font-size: 14px; font-weight: 700; color: var(--gray); text-decoration: none; transition: color .5s; }
+.nav nav a:hover { color: #fff; }
+.lang { display: flex; border: 1px solid rgba(255,255,255,.3); border-radius: 8px; overflow: hidden; }
+.lang button { border: 0; background: none; color: var(--gray); font: 700 12px "PJS", sans-serif; letter-spacing: .08em; padding: 7px 12px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--secondary); color: #fff; }
+.badge { margin: 0 auto; width: fit-content; max-width: 100%; border: 1px solid rgba(255,196,0,.6); background: rgba(255,196,0,.12); color: var(--scene-c); border-radius: 999px; padding: 8px 20px; font-size: 12px; font-weight: 500; letter-spacing: .05em; text-align: center; backdrop-filter: blur(4px); }
+.hero-body { padding: 48px 0 80px; text-align: center; }
+.hero h1 { margin: 0; display: flex; flex-direction: column; font-size: 60px; line-height: 1.1; filter: drop-shadow(0 0 12px rgba(255,255,255,.5)); }
+.hero h1 span:first-child { font-weight: 900; }
+.hero h1 span:last-child { font-weight: 900; }
+.hero .lead { max-width: 48rem; margin: 32px auto 0; font-size: 18px; letter-spacing: .02em; }
+
+/* Light sections */
+main { max-width: 56rem; margin: 0 auto; padding: 64px 16px; }
+.section-title { font-weight: 400; font-size: 36px; color: var(--main); text-align: center; margin: 0 0 12px; }
+.section-title b { font-weight: 900; }
+.sub { text-align: center; color: rgba(14,13,13,.7); font-size: 18px; margin: 0 auto 48px; max-width: 42rem; }
+/* "Before you install": informative, in a very light scene C yellow, no alarm */
+.notice { display: flex; gap: 14px; margin: -16px 0 56px; padding: 18px 22px; border: 1px solid #F6E7B0; border-radius: 8px; background: #FFFBEB; color: rgba(14,13,13,.8); }
+.notice svg { width: 22px; height: 22px; flex: none; margin-top: 1px; color: #B8860B; }
+.notice strong { display: block; color: var(--main); font-weight: 700; }
+.notice p { margin: 4px 0 0; font-size: 15px; }
+.step { display: grid; grid-template-columns: 40px 1fr; gap: 0 20px; margin-bottom: 48px; }
+.step .num { width: 40px; height: 40px; border-radius: 999px; background: var(--cta); color: var(--ctatext); display: grid; place-items: center; font-weight: 900; }
+.step.disabled { opacity: .4; pointer-events: none; }
+.step h3 { margin: 6px 0 4px; font-size: 20px; font-weight: 900; color: var(--main); }
+.step .help { margin: 0 0 20px; color: var(--black); }
+.step .help a { color: var(--secondary); font-weight: 700; }
+
+/* Release cards (website ReleaseCard.vue) */
+.versions { display: grid; gap: 24px; }
+.card { position: relative; display: flex; flex-direction: column; padding: 24px; background: #fff; border: 1px solid rgba(185,185,185,.3); border-radius: 8px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); cursor: pointer; transition: box-shadow .3s, border-color .3s; }
+.card:hover { border-color: var(--grayborder); }
+.card:has(input:checked) { border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(42,114,238,.25), 0 20px 25px -5px rgba(0,0,0,.1); }
+.card input { position: absolute; opacity: 0; pointer-events: none; }
+.card .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.card .version { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; color: var(--main); }
+.card .date { font-size: 14px; color: rgba(14,13,13,.6); }
+.tag { border-radius: 999px; padding: 2px 12px; font-size: 12px; font-weight: 700; letter-spacing: .05em; }
+.tag.stable { margin-left: auto; background: var(--cta); color: var(--ctatext); }
+.tag.pre { margin-left: auto; border: 1px solid var(--grayborder); color: rgba(14,13,13,.6); }
+.tag.selected { background: var(--main); color: #fff; display: none; }
+.card:has(input:checked) .tag.selected { display: inline-block; }
+.card h4 { margin: 12px 0 0; font-size: 24px; line-height: 1.25; font-weight: 900; color: var(--main); }
+.card ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.card li { display: flex; gap: 12px; }
+.card li img { width: 16px; height: 16px; margin-top: 4px; flex: none; }
+.card dl { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid rgba(185,185,185,.4); display: grid; gap: 4px; font-size: 12px; }
+.card dl div { display: flex; gap: 8px; }
+.card dt { width: 96px; flex: none; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: rgba(14,13,13,.5); white-space: nowrap; }
+.card dd { margin: 0; color: rgba(14,13,13,.8); }
+.card dd.ok { color: var(--ok); font-weight: 500; } .card dd.pending { color: var(--pending); font-weight: 500; }
+
+/* File drop, status, buttons */
+.dropzone { display: block; border: 2px dashed rgba(185,185,185,.6); border-radius: 8px; padding: 28px 20px; text-align: center; cursor: pointer; color: rgba(14,13,13,.7); transition: border-color .3s, background .3s; }
+.dropzone:hover, .dropzone.dragging { border-color: var(--secondary); background: rgba(42,114,238,.04); }
+.dropzone input { display: none; }
+.dropzone b { color: var(--secondary); font-weight: 700; }
+.status { margin-top: 12px; font-size: 14px; font-weight: 500; }
+.status.ok { color: var(--ok); } .status.error { color: var(--error); }
+.status code { display: block; font-size: 11px; color: rgba(14,13,13,.5); word-break: break-all; font-weight: 400; margin-top: 4px; }
+.btn-primary { display: flex; align-items: center; justify-content: center; width: 100%; border: 0; border-radius: 8px; background: var(--cta); color: var(--ctatext); padding: 14px 48px; font: 500 16px "PJS", sans-serif; letter-spacing: .1em; text-decoration: none; cursor: pointer; transition: box-shadow .5s; }
+.btn-primary:hover { box-shadow: 0 10px 15px -3px rgba(42,114,238,.5); }
+.btn-primary:disabled { background: var(--graydark); cursor: default; box-shadow: none; }
+.result { margin-top: 20px; }
+.result .btn-primary { background: var(--main); margin-top: 12px; }
+.result .btn-primary:hover { box-shadow: 0 10px 15px -3px rgba(58,57,57,.5); }
+.result ol { margin: 20px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.note { margin-top: 16px; display: flex; gap: 12px; padding: 16px; border-radius: 8px; background: #F6F5F3; font-size: 14px; color: rgba(14,13,13,.8); }
+.note strong { color: var(--main); }
+
+/* Footer (website Footer.vue, snap theme) */
+footer { position: relative; background: var(--dark); color: #fff; padding: 56px 0; }
+footer .scene-stripe { position: absolute; left: 0; right: 0; top: 0; }
+footer .container { display: flex; flex-direction: column; align-items: center; }
+footer .brand-row { display: flex; flex-direction: column; align-items: center; gap: 32px; }
+footer .brand-row img { width: 224px; display: block; }
+footer .follow { display: flex; flex-direction: column; align-items: center; }
+footer .follow p { margin: 0 0 12px; font-weight: 500; letter-spacing: .1em; color: rgba(255,255,255,.7); }
+footer .follow a { border: 1px solid rgba(255,255,255,.3); border-radius: 8px; padding: 8px 20px; font-size: 14px; font-weight: 700; letter-spacing: .05em; text-decoration: none; transition: border-color .15s; }
+footer .follow a:hover { border-color: #fff; }
+footer nav { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; font-size: 14px; font-weight: 500; letter-spacing: .05em; color: rgba(255,255,255,.8); }
+footer nav a { text-decoration: none; } footer nav a:hover { text-decoration: underline; }
+footer .legal { margin: 32px 0 0; max-width: 48rem; text-align: center; font-size: 12px; line-height: 1.625; color: rgba(255,255,255,.6); }
+/* Signature as on the Groove Gurus website (.footer-text-copyright): 12px, letter-spacing .2rem, 40px above */
+footer .signature { margin-top: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: .2rem; color: rgba(255,255,255,.7); }
+footer .signature b { margin-left: 8px; font-weight: 700; }
+@media (min-width: 1024px) {
+  footer .brand-row { flex-direction: row; gap: 48px; }
+  footer .follow { align-items: flex-start; }
+  footer .signature { flex-direction: row; }
+}
+
+@media (max-width: 1023px) {
+  .nav { flex-direction: column; } .nav nav { gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .hero h1 { font-size: 40px; } .hero .lead { font-size: 16px; }
+}
+@media (max-width: 640px) {
+  .container { width: 88%; } .nav nav a.wide-only { display: none; }
+  .hero h1 { font-size: 34px; } .section-title { font-size: 28px; }
+  .step { grid-template-columns: 1fr; } .step .num { margin-bottom: 8px; }
+  .card h4 { font-size: 20px; } .btn-primary { padding: 14px 16px; }
+}

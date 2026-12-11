@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GP-Snap · Build your firmware</title>
+<meta name="description" content="Build GP-Snap for your Valeton GP-200 right in your browser, from the official firmware. Nothing is uploaded.">
+<link rel="icon" type="image/svg+xml" href="assets/gpsnap-symbol-app.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="container">
+    <div class="nav">
+      <a class="logo" href="https://groovegurus.com.br/gp-snap" aria-label="GP-Snap"><img src="assets/gpsnap-logo-dark.svg" alt="GP-Snap" width="261" height="81"></a>
+      <nav aria-label="Main">
+        <a href="https://groovegurus.com.br/gp-snap" class="wide-only" data-t="navAbout"></a>
+        <a href="https://groovegurus.com.br/gp-snap/faq" data-t="navFaq"></a>
+        <a href="https://github.com/GrooveGurus/gp-snap">GitHub</a>
+        <div class="lang" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="pt-BR">PT</button>
+        </div>
+      </nav>
+    </div>
+    <p class="badge" data-t="badge"></p>
+    <div class="hero-body">
+      <h1><span data-t="titleLine1"></span><span data-t="titleLine2"></span></h1>
+      <p class="lead" data-t="lead"></p>
+    </div>
+  </div>
+  <div class="scene-stripe" aria-hidden="true"></div>
+</header>
+
+<main>
+  <h2 class="section-title" data-t="sectionTitle"></h2>
+  <p class="sub" data-t="sectionSub"></p>
+
+  <div class="notice" role="note">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg>
+    <div><strong data-t="noticeTitle"></strong><p data-t="noticeText"></p></div>
+  </div>
+
+  <section class="step" id="step-version">
+    <span class="num">1</span>
+    <div>
+      <h3 data-t="step1"></h3>
+      <p class="help" data-t="step1Help"></p>
+      <div class="versions" id="versions" role="radiogroup"></div>
+      <div id="no-list" hidden>
+        <label class="dropzone" id="patch-drop"><input type="file" id="patch-file" accept=".patch"><span data-t="step1Patch"></span></label>
+      </div>
+      <div class="status" id="patch-status" hidden></div>
+    </div>
+  </section>
+
+  <section class="step disabled" id="step-firmware">
+    <span class="num">2</span>
+    <div>
+      <h3 data-t="step2"></h3>
+      <p class="help" data-t="step2Help"></p>
+      <label class="dropzone" id="firmware-drop"><input type="file" id="firmware-file" accept=".bin"><span data-t="step2Drop"></span></label>
+      <div class="status" id="firmware-status" hidden></div>
+    </div>
+  </section>
+
+  <section class="step disabled" id="step-build">
+    <span class="num">3</span>
+    <div>
+      <h3 data-t="step3"></h3>
+      <p class="help" data-t="step3Help"></p>
+      <button class="btn-primary" id="build" disabled data-t="step3Button"></button>
+      <div class="result" id="result" hidden></div>
+      <div class="note"><span>↺</span><span data-t="goBack"></span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="scene-stripe" aria-hidden="true"></div>
+  <div class="container">
+    <div class="brand-row">
+      <a href="https://groovegurus.com.br/gp-snap" aria-label="GP-Snap"><img src="assets/gpsnap-poweredby-dark.svg" alt="GP-Snap, powered by Groove Gurus" width="261" height="122"></a>
+      <div class="follow">
+        <p data-t="followUs"></p>
+        <a href="https://www.instagram.com/groove.gurus" target="_blank" rel="noopener" aria-label="Groove Gurus on Instagram">@groove.gurus</a>
+      </div>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://groovegurus.com.br/">GROOVE GURUS</a>
+      <a href="https://groovegurus.com.br/gp-snap">GP-SNAP</a>
+      <a href="https://groovegurus.com.br/gp-snap/releases">RELEASES</a>
+      <a href="https://github.com/GrooveGurus/gp-snap">GITHUB</a>
+    </nav>
+    <p class="legal" data-t="legal"></p>
+    <div class="signature"><span data-t="signature"></span><b data-t="collective"></b></div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

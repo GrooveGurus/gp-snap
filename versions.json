@@ -1,0 +1,46 @@
+{
+  "mod": "gp-snap",
+  "original": {
+    "file": "GP-200_USB_Firmware_V1.8.2.bin",
+    "sha256": "c368618773097b07c556c951eb10792f9d57be929323366648eb6e083d0d23af",
+    "size": 6452728
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "name": null,
+      "date": "2026-11-27",
+      "about": "GP-Snap 1.0.0 V1.8.2",
+      "prerelease": false,
+      "pedal": true,
+      "patch": "patches/1.0.0/gp-snap-1.0.0-V182.patch",
+      "patch_sha256": "b90c3f8d8a75e20e74b9ca8f5c5dd65e361dfe1b308bfb9753f97d5f7da7991c",
+      "original_sha256": "c368618773097b07c556c951eb10792f9d57be929323366648eb6e083d0d23af",
+      "package_sha256": "22e874d4c90a6bc4824dfbc21dcbedd69f9e1f40fd6e710b437b2ae8c118a35d",
+      "title": {
+        "en": "Now it's GP-Snap: CTRL per scene and a richer display",
+        "pt-BR": "Agora é GP-Snap: CTRL por cena e um visor mais completo"
+      },
+      "highlights": {
+        "en": [
+          "Four scenes per preset on footswitches A–D, plus the base: five sounds per preset.",
+          "CTRL per scene: BANK−, BANK+ and CTRL1 become three CTRLs for each scene, and TAP can be the fourth.",
+          "The screen shows the name of the effect each footswitch turns on (\"Boost\" instead of \"CTRL 1\").",
+          "Stereo level meter at the top of the screen, with the peak in dB.",
+          "The GP-Snap animation at power-on; the scenes you already saved keep working."
+        ],
+        "pt-BR": [
+          "Quatro cenas por preset nos footswitches A–D, mais a base: cinco sons por preset.",
+          "CTRL por cena: BANK−, BANK+ e CTRL1 viram três CTRLs de cada cena, e o TAP pode virar o quarto.",
+          "A tela mostra o nome do efeito que cada footswitch liga (\"Boost\" no lugar de \"CTRL 1\").",
+          "Medidor de volume estéreo no topo da tela, com o pico em dB.",
+          "Ao ligar o pedal, a animação do GP-Snap; as cenas que você já gravou continuam valendo."
+        ]
+      },
+      "emulator": {
+        "en": "Passed 242 automated tests and boots from scratch, including over the memory of a pedal running the original system.",
+        "pt-BR": "Aprovada em 242 testes automáticos e ligando do zero, inclusive sobre a memória de um pedal com o sistema original."
+      }
+    }
+  ]
+}
