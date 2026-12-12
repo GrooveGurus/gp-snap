@@ -102,6 +102,42 @@ Abra uma [issue](https://github.com/GrooveGurus/gp-snap/issues/new/choose) com a
 o preset e os passos para repetir. Este repositório é gerado a partir do repositório principal do projeto, então pull
 requests não entram. Como reportar e sugerir: [CONTRIBUTING](CONTRIBUTING.md#portugues).
 
+### Agradecimentos
+
+O GP-Snap se apoia no trabalho de uma comunidade que abriu o GP-200 e os seus irmãos, anotou o que encontrou e
+compartilhou. Estes são os projetos que estudamos pelo caminho. Obrigado a todo mundo que os constrói.
+
+**Firmware**
+
+- [GP-200 Reverse Engineering](https://gp200-reversing.hashnode.dev/) (gp200-reversing.hashnode.dev): o mergulho no firmware do GP-200: updater, flash, painel, carga do DSP e record store. Muito do que sabemos começou aqui.
+- [GP-200 Patcher](https://github.com/tntexplosivesltd/gp200-patcher) (tntexplosivesltd): mods de firmware para tap tempo, troca rápida de patch, rótulos, idiomas e mais.
+- [GP-200 Firmware Mods](https://github.com/Goaltoday/GP-200-FIRMWARE-MODS) (Goaltoday): firmware Custom com NAM, Dual Chain, cenas, trails e carga do DSP: a prova de até onde o pedal vai.
+- [GP-200 Firmware Mods](https://github.com/smallbutfine/GP-200-FIRMWARE-MODS) (smallbutfine): onde nasceu o configurador do firmware Custom.
+- [GP-200 English Patch](https://github.com/lshug/valeton-gp200-english-patch) (lshug): textos em inglês para o firmware chinês do GP-200, LT e JR, e como as tabelas de strings cabem.
+
+**USB, MIDI e editores**
+
+- [gp200-linux](https://github.com/geordyd/gp200-linux) (geordyd): editor e atualizador de firmware para Linux, em Rust, com os protocolos do updater e do editor documentados.
+- [VLTN Tone Studio](https://github.com/grzmol/VLTN-Tone-Studio) (grzmol): editor por USB MIDI: os comandos SysEx do editor e a leitura e gravação de presets ao vivo.
+- [GP-200 Studio](https://github.com/kabir0st/gp200-studio) (kabir0st): editor e looper no navegador, por Web MIDI.
+- [GP200 NAM Data Analysis](https://github.com/dax99993/GP200-NAM-Data-analysis) (dax99993): como o GP-200 importa capturas NAM (SnapTone).
+- [Valeton Unlocker](https://github.com/flameshikari/valeton-unlocker) (flameshikari): liberação de idioma por USB e Bluetooth, sem regravar o firmware.
+- [Valeton Unlocker](https://github.com/Hykni/valeton-unlocker) (Hykni): outra implementação da liberação de idioma.
+
+**Presets**
+
+- [PRSTDecoder](https://github.com/mikeliddle/PRSTDecoder) (mikeliddle): decodificador do formato de preset .prst.
+- [gp200-toolkit](https://github.com/fisgonone/gp200-toolkit) (fisgonone): YAML ⇄ .prst, com os 305 efeitos e os seus parâmetros.
+
+**Outros pedais da Valeton**
+
+- [OpenGP5](https://github.com/OpenGP5/OpenGP5) (OpenGP5): firmware aberto do GP-5, com ideias de simulação, fontes e gravação pelo navegador.
+- [NAM Loader](https://github.com/OpenGP5/NAM-Loader) (OpenGP5): NAM A2 Lite nativo no GP-5.
+- [Valeton English Patch](https://github.com/kosmo-sys/valeton-english-patch) (kosmo-sys): tradução de firmware da Valeton: GP-50, e o GP-200 como experimento.
+
+Cada projeto é dos seus autores e tem a sua própria licença. Conhece um que deveria estar aqui? Abra uma
+[issue](https://github.com/GrooveGurus/gp-snap/issues/new/choose).
+
 ### Licença
 
 O aplicador e o código: GPL-3.0 (veja [LICENSE](LICENSE)), sem garantia. Os textos (README, guia, CHANGELOG,
@@ -210,6 +246,42 @@ Back up your presets first.
 Open an [issue](https://github.com/GrooveGurus/gp-snap/issues/new/choose) with the version shown in GLOBAL → About,
 the preset, and the steps to reproduce. This repository is generated from the project's main repository, so pull
 requests are not merged. How to report and suggest: [CONTRIBUTING](CONTRIBUTING.md#english).
+
+### Thanks
+
+GP-Snap stands on the work of a community that took the GP-200 and its siblings apart, wrote down what it found
+and shared it. These are the projects we studied along the way. Thank you to everyone who builds them.
+
+**Firmware**
+
+- [GP-200 Reverse Engineering](https://gp200-reversing.hashnode.dev/) (gp200-reversing.hashnode.dev): the deep dive into the GP-200 firmware: updater, flash, front panel, DSP load and record store. Much of what we know started here.
+- [GP-200 Patcher](https://github.com/tntexplosivesltd/gp200-patcher) (tntexplosivesltd): firmware mods for tap tempo, fast patch switching, labels, languages and more.
+- [GP-200 Firmware Mods](https://github.com/Goaltoday/GP-200-FIRMWARE-MODS) (Goaltoday): custom firmware with NAM, Dual Chain, scenes, trails and DSP load: proof of how far the pedal can go.
+- [GP-200 Firmware Mods](https://github.com/smallbutfine/GP-200-FIRMWARE-MODS) (smallbutfine): where the Custom firmware configurator began.
+- [GP-200 English Patch](https://github.com/lshug/valeton-gp200-english-patch) (lshug): english text for the Chinese firmware of the GP-200, LT and JR, and how the string tables fit.
+
+**USB, MIDI and editors**
+
+- [gp200-linux](https://github.com/geordyd/gp200-linux) (geordyd): editor and firmware updater for Linux, in Rust, with the updater and editor protocols written down.
+- [VLTN Tone Studio](https://github.com/grzmol/VLTN-Tone-Studio) (grzmol): editor over USB MIDI: the editor's SysEx commands and live preset reading and writing.
+- [GP-200 Studio](https://github.com/kabir0st/gp200-studio) (kabir0st): editor and looper in the browser, over Web MIDI.
+- [GP200 NAM Data Analysis](https://github.com/dax99993/GP200-NAM-Data-analysis) (dax99993): how the GP-200 imports NAM captures (SnapTone).
+- [Valeton Unlocker](https://github.com/flameshikari/valeton-unlocker) (flameshikari): language unlock over USB and Bluetooth, without reflashing.
+- [Valeton Unlocker](https://github.com/Hykni/valeton-unlocker) (Hykni): another take on the language unlock.
+
+**Presets**
+
+- [PRSTDecoder](https://github.com/mikeliddle/PRSTDecoder) (mikeliddle): decoder for the .prst preset format.
+- [gp200-toolkit](https://github.com/fisgonone/gp200-toolkit) (fisgonone): YAML ⇄ .prst, with all 305 effects and their parameters.
+
+**Other Valeton pedals**
+
+- [OpenGP5](https://github.com/OpenGP5/OpenGP5) (OpenGP5): open firmware for the GP-5, with ideas on simulation, fonts and flashing from the browser.
+- [NAM Loader](https://github.com/OpenGP5/NAM-Loader) (OpenGP5): native NAM A2 Lite on the GP-5.
+- [Valeton English Patch](https://github.com/kosmo-sys/valeton-english-patch) (kosmo-sys): translation of Valeton firmware: GP-50, and the GP-200 as an experiment.
+
+Each project belongs to its authors and has its own license. Know one that should be here? Open an
+[issue](https://github.com/GrooveGurus/gp-snap/issues/new/choose).
 
 ### License
 
