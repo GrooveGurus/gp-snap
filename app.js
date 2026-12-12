@@ -7,16 +7,21 @@ const TEXT = {
     navAbout: "About GP-Snap", navFaq: "FAQ",
     badge: "INDEPENDENT PROJECT · NOT AFFILIATED WITH VALETON",
     noticeTitle: "Before you install",
-    noticeText: "Every version is tested before it gets here, and its card shows where: on the emulator and on the GP-200. Since GP-Snap is an independent project, we can't foresee every way the pedal is used, so the choice to install is yours. And you can go back to the official firmware anytime.",
+    noticeText: "Every version is tested before it gets here, and its details show where: on the emulator and on the GP-200. Since GP-Snap is an independent project, we can't foresee every way the pedal is used, so the choice to install is yours. And you can go back to the official firmware anytime.",
     titleLine1: "Build your", titleLine2: "GP-Snap",
     lead: "Pick a version, add Valeton's official firmware, and your browser prepares the file for your GP-200. Nothing is uploaded: it all happens on your computer.",
-    sectionTitle: "IN THREE <b>STEPS</b>",
+    sectionTitle: "IN FOUR <b>STEPS</b>",
     sectionSub: "The file you download at the end is identical, byte for byte, to the one the team tested.",
+    step0: "Choose your pedal",
+    step0Help: "Which Valeton do you have?",
+    modelGp200: "8 footswitches and an expression pedal", modelGp200lt: "Compact, with 4 footswitches",
+    noVersions: "There's no GP-Snap version for the {model} here yet. Follow the project on <a href=\"https://github.com/GrooveGurus/gp-snap\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
     step1: "Pick a version",
-    step1Help: "Every version says where it was tested: on the emulator and on the GP-200.",
+    step1Help: "Select one of the versions below:",
     step1Patch: "Choose the version's <b>.patch</b> file (gp-snap-…-V182.patch)",
     step1NoList: "Opened this page from your computer? Choose the .patch file you downloaded from the release page on GitHub.",
-    stable: "RELEASED", prerelease: "TEST BUILD", selected: "SELECTED",
+    stable: "RELEASED", prerelease: "TEST BUILD",
+    details: "More details", close: "Close", chooseThis: "Choose this version", chosen: "✓ Selected version",
     onEmulator: "Emulator", onPedal: "Pedal",
     pedalYes: "Tested on the GP-200 by the team.", pedalNo: "Not yet tested on the GP-200 by the team.",
     step2: "Add the official firmware",
@@ -42,16 +47,21 @@ const TEXT = {
     navAbout: "O GP-Snap", navFaq: "FAQ",
     badge: "PROJETO INDEPENDENTE · SEM VÍNCULO COM A VALETON",
     noticeTitle: "Antes de instalar",
-    noticeText: "Cada versão é testada antes de chegar aqui, e o cartão mostra onde: no emulador e na GP-200. Como o GP-Snap é um projeto independente, não temos como prever todos os jeitos de usar o pedal, então a decisão de instalar é sua. E dá para voltar ao firmware oficial quando quiser.",
+    noticeText: "Cada versão é testada antes de chegar aqui, e os detalhes dela mostram onde: no emulador e na GP-200. Como o GP-Snap é um projeto independente, não temos como prever todos os jeitos de usar o pedal, então a decisão de instalar é sua. E dá para voltar ao firmware oficial quando quiser.",
     titleLine1: "Monte o seu", titleLine2: "GP-Snap",
     lead: "Escolha a versão, junte o firmware oficial da Valeton e o seu navegador prepara o arquivo para a sua GP-200. Nada é enviado: tudo acontece no seu computador.",
-    sectionTitle: "EM TRÊS <b>PASSOS</b>",
+    sectionTitle: "EM QUATRO <b>PASSOS</b>",
     sectionSub: "O arquivo que você baixa no fim é idêntico, byte a byte, ao que a equipe testou.",
+    step0: "Escolha o seu pedal",
+    step0Help: "Qual Valeton você tem?",
+    modelGp200: "8 footswitches e pedal de expressão", modelGp200lt: "Compacta, com 4 footswitches",
+    noVersions: "Ainda não há versão do GP-Snap para a {model} aqui. Acompanhe o projeto no <a href=\"https://github.com/GrooveGurus/gp-snap\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
     step1: "Escolha a versão",
-    step1Help: "Cada versão diz onde foi testada: no emulador e na GP-200.",
+    step1Help: "Selecione dentre as versões abaixo:",
     step1Patch: "Escolha o arquivo <b>.patch</b> da versão (gp-snap-…-V182.patch)",
     step1NoList: "Abriu esta página pelo computador? Escolha o arquivo .patch que você baixou da página da release no GitHub.",
-    stable: "LANÇADA", prerelease: "VERSÃO DE TESTE", selected: "ESCOLHIDA",
+    stable: "LANÇADA", prerelease: "VERSÃO DE TESTE",
+    details: "Mais detalhes", close: "Fechar", chooseThis: "Escolher esta versão", chosen: "✓ Versão escolhida",
     onEmulator: "No emulador", onPedal: "No pedal",
     pedalYes: "Testada na GP-200 pela equipe.", pedalNo: "Ainda não testada na GP-200 pela equipe.",
     step2: "Junte o firmware oficial",
@@ -78,11 +88,18 @@ const TEXT = {
 const $ = (id) => document.getElementById(id);
 // English by default; Portuguese when the browser (or a previous choice) says so.
 let lang = (localStorage.getItem("gpsnap-lang") || navigator.language || "en").toLowerCase().startsWith("pt") ? "pt-BR" : "en";
-let catalog = null;      // versions.json
+// One catalog per pedal model. The GP-200LT has none yet: the page says so instead of listing versions.
+const MODELS = [
+  { id: "gp-200", name: "GP-200", catalog: "versions.json", image: "assets/model-gp-200.svg", about: "modelGp200" },
+  { id: "gp-200lt", name: "GP-200LT", catalog: "versions-gp-200lt.json", image: "assets/model-gp-200lt.svg", about: "modelGp200lt" },
+];
+let model = MODELS.find((m) => m.id === localStorage.getItem("gpsnap-model")) || MODELS[0];
+let catalog = null;      // the chosen model's versions.json
 let selected = null;     // the chosen entry of catalog.versions
 let patch = null;        // {header, body, start} of the loaded patch
 let firmware = null;     // ArrayBuffer of the checked official firmware
 let downloadUrl = null;
+let shown = null;        // the entry shown in the "More details" dialog
 
 const t = (key) => TEXT[lang][key];
 const localized = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] || v.en || v["pt-BR"] : v);
@@ -98,7 +115,9 @@ function applyLanguage() {
   document.title = t("pageTitle");
   document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = t(el.dataset.t); });
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  renderModels();
   renderVersions();
+  if (!$("versions-empty").hidden) showNoVersions();
   if (patch) setStatus("patch-status", "ok", t("patchOk") + escapeHtml(patch.header.about || patch.header.version));
   if (firmware) setStatus("firmware-status", "ok", t("firmwareOk"));
 }
@@ -145,32 +164,81 @@ function buildRelease(p, official) {
   return out;
 }
 
+function renderModels() {
+  const box = $("models");
+  box.innerHTML = "";
+  for (const m of MODELS) {
+    const card = document.createElement("label");
+    card.className = "model";
+    card.innerHTML = `<input type="radio" name="model" value="${m.id}">
+      <img src="${m.image}" alt="" width="320" height="170">
+      <span class="model-name">${m.name}</span>
+      <span class="model-about">${t(m.about)}</span>`;
+    const input = card.querySelector("input");
+    input.checked = m.id === model.id;
+    input.addEventListener("change", () => selectModel(m));
+    box.appendChild(card);
+  }
+}
+
 function renderVersions() {
   if (!catalog) return;
   const box = $("versions");
   box.innerHTML = "";
   for (const v of catalog.versions) {
-    const highlights = localized(v.highlights) || [];
-    const card = document.createElement("label");
+    const card = document.createElement("div");
     card.className = "card";
-    card.innerHTML = `<input type="radio" name="version" value="${escapeHtml(v.version)}">
-      <div class="card-head">
+    card.innerHTML = `<label class="pick">
+        <input type="radio" name="version" value="${escapeHtml(v.version)}">
+        <span class="radio" aria-hidden="true"></span>
+        <span class="pick-main">
+          <span class="version">${escapeHtml(v.version)}</span>
+          ${localized(v.title) ? `<span class="title">${escapeHtml(localized(v.title))}</span>` : ""}
+        </span>
+        <span class="pick-meta">
+          <span class="tag ${v.prerelease ? "pre" : "stable"}">${t(v.prerelease ? "prerelease" : "stable")}</span>
+          <span class="date">${formatDate(v.date)}</span>
+        </span>
+      </label>
+      <button type="button" class="details">${t("details")}</button>`;
+    const input = card.querySelector("input");
+    if (selected && selected.version === v.version) input.checked = true;
+    input.addEventListener("change", () => selectVersion(v));
+    card.querySelector(".details").addEventListener("click", () => openDetails(v));
+    box.appendChild(card);
+  }
+  if ($("version-dialog").open && shown) renderDetails(shown);
+}
+
+// "More details": the version's notes and where it was tested, in a modal.
+function renderDetails(v) {
+  const highlights = localized(v.highlights) || [];
+  const isSelected = selected && selected.version === v.version;
+  $("version-dialog").innerHTML = `<form method="dialog">
+      <div class="dialog-head">
         <span class="version">GP-Snap ${escapeHtml(v.version)}${v.name ? " · " + escapeHtml(v.name) : ""}</span>
-        <span class="date">${formatDate(v.date)}</span>
-        <span class="tag selected">${t("selected")}</span>
         <span class="tag ${v.prerelease ? "pre" : "stable"}">${t(v.prerelease ? "prerelease" : "stable")}</span>
+        <button class="close" value="close" aria-label="${t("close")}">×</button>
       </div>
+      <p class="date">${formatDate(v.date)}</p>
       ${localized(v.title) ? `<h4>${escapeHtml(localized(v.title))}</h4>` : ""}
       ${highlights.length ? `<ul>${highlights.map((h) => `<li><img src="assets/topic-icon.svg" alt=""><span>${escapeHtml(h)}</span></li>`).join("")}</ul>` : ""}
       <dl>
         <div><dt>${t("onEmulator")}</dt><dd>${escapeHtml(localized(v.emulator) || "—")}</dd></div>
         <div><dt>${t("onPedal")}</dt><dd class="${v.pedal ? "ok" : "pending"}">${t(v.pedal ? "pedalYes" : "pedalNo")}</dd></div>
-      </dl>`;
-    const input = card.querySelector("input");
-    if (selected && selected.version === v.version) input.checked = true;
-    input.addEventListener("change", () => selectVersion(v));
-    box.appendChild(card);
-  }
+      </dl>
+      <div class="dialog-actions">
+        <button class="btn-secondary" value="close">${t("close")}</button>
+        <button class="btn-primary" value="choose" ${isSelected ? "disabled" : ""}>${t(isSelected ? "chosen" : "chooseThis")}</button>
+      </div>
+    </form>`;
+}
+
+function openDetails(v) {
+  shown = v;
+  renderDetails(v);
+  $("version-dialog").returnValue = "";
+  $("version-dialog").showModal();
 }
 
 function updateSteps() {
@@ -206,7 +274,9 @@ async function selectVersion(v) {
   try {
     const r = await fetch(v.patch, { cache: "no-cache" });
     if (!r.ok) throw new Error("HTTP " + r.status);
-    await usePatch(await r.arrayBuffer(), v.patch_sha256);
+    const buf = await r.arrayBuffer();
+    if (selected !== v) return;              // another version or model was picked meanwhile
+    await usePatch(buf, v.patch_sha256);
   } catch (e) {
     setStatus("patch-status", "error", t("patchError") + escapeHtml(e.message));
   }
@@ -259,21 +329,52 @@ $("build").addEventListener("click", async () => {
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
   lang = b.dataset.lang; localStorage.setItem("gpsnap-lang", lang); applyLanguage();
 }));
+$("version-dialog").addEventListener("close", () => {
+  if ($("version-dialog").returnValue === "choose" && shown) { selectVersion(shown); renderVersions(); }
+});
+$("version-dialog").addEventListener("click", (e) => {   // a click on the backdrop closes it
+  if (e.target === $("version-dialog")) $("version-dialog").close();
+});
 dropzone("firmware-drop", "firmware-file", useFirmware);
 dropzone("patch-drop", "patch-file", async (f) => { selected = null; await usePatch(await f.arrayBuffer(), null); });
 
-(async () => {
-  applyLanguage();
+let catalogFailed = false;
+function showNoVersions() {
+  setStatus("versions-empty", "", t("noVersions").replace("{model}", model.name));
+}
+
+function resetSteps() {
+  selected = null; patch = null; shown = null;
+  clearResult();
+  ["patch-status", "versions-empty"].forEach((id) => { $(id).hidden = true; });
+  $("versions").innerHTML = "";
+  $("no-list").hidden = true;
+  updateSteps();
+}
+
+// Loads the chosen model's catalog; the newest released version comes preselected.
+async function selectModel(m) {
+  model = m; localStorage.setItem("gpsnap-model", m.id);
+  catalog = null; catalogFailed = false;
+  resetSteps();
   try {
-    const r = await fetch("versions.json", { cache: "no-cache" });
-    if (!r.ok) throw new Error();
-    catalog = await r.json();
-    if (catalog.versions.length) {      // the newest released version comes preselected
-      selected = catalog.versions.find((v) => !v.prerelease) || catalog.versions[0];
-      renderVersions(); selectVersion(selected);
-    }
+    const r = await fetch(m.catalog, { cache: "no-cache" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const c = await r.json();
+    if (model !== m) return;                 // another model was picked meanwhile
+    if (!c.versions.length) throw new Error("empty");
+    catalog = c;
+    selected = catalog.versions.find((v) => !v.prerelease) || catalog.versions[0];
+    renderVersions(); selectVersion(selected);
   } catch {
-    $("no-list").hidden = false;
-    setStatus("patch-status", "", t("step1NoList"));
+    if (model !== m) return;
+    catalogFailed = true;
+    if (m === MODELS[0]) {        // no catalog (page opened from disk): the .patch comes by hand
+      $("no-list").hidden = false;
+      setStatus("patch-status", "", t("step1NoList"));
+    } else showNoVersions();
   }
-})();
+}
+
+applyLanguage();
+selectModel(model);

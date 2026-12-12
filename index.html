@@ -41,12 +41,22 @@
     <div><strong data-t="noticeTitle"></strong><p data-t="noticeText"></p></div>
   </div>
 
-  <section class="step" id="step-version">
+  <section class="step" id="step-model">
     <span class="num">1</span>
+    <div>
+      <h3 data-t="step0"></h3>
+      <p class="help" data-t="step0Help"></p>
+      <div class="models" id="models" role="radiogroup"></div>
+    </div>
+  </section>
+
+  <section class="step" id="step-version">
+    <span class="num">2</span>
     <div>
       <h3 data-t="step1"></h3>
       <p class="help" data-t="step1Help"></p>
       <div class="versions" id="versions" role="radiogroup"></div>
+      <div class="status" id="versions-empty" hidden></div>
       <div id="no-list" hidden>
         <label class="dropzone" id="patch-drop"><input type="file" id="patch-file" accept=".patch"><span data-t="step1Patch"></span></label>
       </div>
@@ -55,7 +65,7 @@
   </section>
 
   <section class="step disabled" id="step-firmware">
-    <span class="num">2</span>
+    <span class="num">3</span>
     <div>
       <h3 data-t="step2"></h3>
       <p class="help" data-t="step2Help"></p>
@@ -65,7 +75,7 @@
   </section>
 
   <section class="step disabled" id="step-build">
-    <span class="num">3</span>
+    <span class="num">4</span>
     <div>
       <h3 data-t="step3"></h3>
       <p class="help" data-t="step3Help"></p>
@@ -96,6 +106,8 @@
     <div class="signature"><span data-t="signature"></span><b data-t="collective"></b></div>
   </div>
 </footer>
+
+<dialog class="version-dialog" id="version-dialog"></dialog>
 
 <script src="app.js" defer></script>
 </body>

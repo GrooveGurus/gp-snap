@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="GP-200">
+  <!-- Stylized GP-200 (original drawing for the GP-Snap site): 8 footswitches and an expression pedal -->
+  <rect x="4" y="10" width="312" height="150" rx="14" fill="#2B2A2A"/>
+  <rect x="4" y="10" width="312" height="150" rx="14" fill="none" stroke="#4A4848" stroke-width="2"/>
+  <rect x="78" y="22" width="92" height="46" rx="4" fill="#0E0D0D" stroke="#19D3F0" stroke-width="1.5"/>
+  <rect x="86" y="30" width="18" height="10" rx="2" fill="#19D3F0"/><rect x="108" y="30" width="18" height="10" rx="2" fill="#E040D0"/>
+  <rect x="130" y="30" width="18" height="10" rx="2" fill="#FFC400"/><rect x="152" y="30" width="10" height="10" rx="2" fill="#26E05A"/>
+  <rect x="86" y="46" width="76" height="4" rx="2" fill="#4A4848"/><rect x="86" y="55" width="50" height="4" rx="2" fill="#4A4848"/>
+  <g fill="#C0BCB0"><circle cx="24" cy="34" r="7"/><circle cx="46" cy="34" r="7"/><circle cx="192" cy="34" r="7"/><circle cx="214" cy="34" r="7"/><circle cx="24" cy="56" r="7"/><circle cx="46" cy="56" r="7"/><circle cx="192" cy="56" r="7"/><circle cx="214" cy="56" r="7"/></g>
+  <g fill="#8F8B84" stroke="#C0BCB0" stroke-width="2">
+    <circle cx="30" cy="92" r="10"/><circle cx="83" cy="92" r="10"/><circle cx="136" cy="92" r="10"/><circle cx="189" cy="92" r="10"/>
+    <circle cx="30" cy="134" r="10"/><circle cx="83" cy="134" r="10"/><circle cx="136" cy="134" r="10"/><circle cx="189" cy="134" r="10"/>
+  </g>
+  <g fill="#19D3F0"><circle cx="30" cy="116" r="2.5"/><circle cx="83" cy="116" r="2.5"/><circle cx="136" cy="116" r="2.5"/><circle cx="189" cy="116" r="2.5"/></g>
+  <rect x="238" y="20" width="66" height="132" rx="8" fill="#1E1E1E" stroke="#4A4848" stroke-width="2"/>
+  <g stroke="#3A3939" stroke-width="2"><line x1="248" y1="40" x2="294" y2="40"/><line x1="248" y1="56" x2="294" y2="56"/><line x1="248" y1="72" x2="294" y2="72"/><line x1="248" y1="88" x2="294" y2="88"/><line x1="248" y1="104" x2="294" y2="104"/><line x1="248" y1="120" x2="294" y2="120"/><line x1="248" y1="136" x2="294" y2="136"/></g>
+</svg>
