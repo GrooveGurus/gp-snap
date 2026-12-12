@@ -192,3 +192,23 @@ nav a.github .gh { flex: none; }
 .midi-table td:first-child { white-space: nowrap; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-weight: 700; color: var(--secondary); }
 .midi-note { margin-top: 16px; font-size: 14px; color: rgba(14,13,13,.7); }
 
+
+/* Thanks: community projects we studied, one line each, a scene color per group */
+.thanks { margin-top: 48px; padding-top: 40px; border-top: 1px solid rgba(14,13,13,.1); scroll-margin-top: 24px; }
+.thanks h2 { margin: 0 0 12px; font-size: 22px; font-weight: 400; letter-spacing: .04em; color: var(--main); }
+.thanks h2 b { font-weight: 900; }
+.thanks > p { margin: 0 0 20px; color: var(--black); }
+.thanks-group { --accent: var(--scene-a); margin-bottom: 18px; }
+.thanks-group:nth-child(2) { --accent: var(--scene-b); }
+.thanks-group:nth-child(3) { --accent: var(--scene-c); }
+.thanks-group:nth-child(4) { --accent: var(--scene-d); }
+.thanks-group h3 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(14,13,13,.6); }
+.thanks-group h3::before { content: ""; width: 12px; height: 4px; border-radius: 2px; background: var(--accent); }
+.thanks-group ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.thanks-group li { padding: 5px 0; border-bottom: 1px solid rgba(14,13,13,.06); color: rgba(14,13,13,.7); }
+.thanks-group li a { font-weight: 700; color: var(--main); text-decoration: none; }
+.thanks-group li a:hover { color: var(--secondary); text-decoration: underline; }
+.thanks-by { margin-left: 6px; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12px; color: rgba(14,13,13,.5); }
+.thanks-about::before { content: " · "; }
+.thanks-note { margin-top: 4px; font-size: 14px; color: rgba(14,13,13,.7); }
+.thanks-note a { color: var(--secondary); }
