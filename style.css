@@ -87,6 +87,9 @@ main { max-width: 56rem; margin: 0 auto; padding: 64px 16px; }
 .pick-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .pick .version { font-size: 28px; line-height: 1.1; font-weight: 900; color: var(--main); }
 .pick .title { margin-top: 2px; font-size: 14px; color: rgba(14,13,13,.65); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A version published before it was tested on that pedal (alpha): the warning stays visible on the card. */
+.version-notice { display: block; margin-top: 4px; font-size: 13px; color: #8A5A00; white-space: normal; }
+p.version-notice { margin: 8px 0 12px; padding: 10px 12px; border: 1px solid #F6E7B0; border-radius: 6px; background: #FFFBEB; }
 .pick-meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .date { font-size: 13px; color: rgba(14,13,13,.6); }
 .details { flex: none; border: 0; background: none; padding: 6px 0; font: 700 14px "PJS", sans-serif; color: var(--secondary); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

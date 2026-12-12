@@ -8,7 +8,7 @@
 
 ## Português
 
-Cenas e mais para a **Valeton GP-200**, do coletivo Groove Gurus.
+Cenas e mais para a **Valeton GP-200** e, em alpha, a **GP-200LT**, do coletivo Groove Gurus.
 
 > Projeto independente, sem vínculo com a Valeton. Valeton e GP-200 são marcas da Valeton.
 
@@ -24,6 +24,25 @@ Cenas e mais para a **Valeton GP-200**, do coletivo Groove Gurus.
 
 Nada é enviado: tudo acontece no seu computador. Este repositório nunca tem o firmware da Valeton, só o patch do
 GP-Snap de cada versão (`patches/`).
+
+### GP-200LT (alpha)
+
+O **GP-Snap LT** leva as cenas à GP-200LT. Como ela não tem os footswitches A–D, as cenas vêm de um **controlador
+MIDI**. No site, escolha **GP-200LT** no primeiro passo.
+
+> **Alpha, ainda não testada numa GP-200LT.** Ela só rodou no emulador. Grave por sua conta e risco, faça backup
+> dos presets e guarde o firmware oficial para voltar.
+
+- **O original:** o firmware V1.8.0 da GP-200LT, do [site da Valeton](https://www.valeton.net/download/). Ele vem
+  num `.zip`: descompacte e use o `GP-200LT Firmware V1.8.0.bin` de dentro, sem modificar. O sha256 esperado é
+  `8f43322dbce7ba08eabca362011b957f496929eaae82ff26e83a43d6d2b6408a`.
+- **Pela linha de comando:**
+
+  ```bash
+  python3 apply.py ~/Downloads/"GP-200LT Firmware V1.8.0.bin" patches/gp-200lt/0.1.3a1/gp-snap-lt-0.1.3a1-LT180.patch
+  ```
+- **Os comandos MIDI** (CC80–83 para as cenas, CC87–90 para apagar e o resto) estão no
+  [guia de uso](GUIDE.md#gp-snap-lt).
 
 ### Pela linha de comando
 
@@ -86,7 +105,7 @@ Jakarta Sans: SIL OFL 1.1. Mais sobre o projeto:
 
 ## English
 
-Scenes and more for the **Valeton GP-200**, by the Groove Gurus collective.
+Scenes and more for the **Valeton GP-200** and, in alpha, the **GP-200LT**, by the Groove Gurus collective.
 
 > Independent project, not affiliated with Valeton. Valeton and GP-200 are trademarks of Valeton.
 
@@ -102,6 +121,25 @@ Scenes and more for the **Valeton GP-200**, by the Groove Gurus collective.
 
 Nothing is uploaded: everything runs on your computer. This repository never contains Valeton's firmware, only the
 GP-Snap patch for each version (`patches/`).
+
+### GP-200LT (alpha)
+
+**GP-Snap LT** brings scenes to the GP-200LT. Since it has no A–D footswitches, the scenes come from a **MIDI
+controller**. On the site, pick **GP-200LT** in the first step.
+
+> **Alpha, not tested on a GP-200LT yet.** It only ran on the emulator. Flash it at your own risk, back up your
+> presets and keep the official firmware to go back.
+
+- **The original:** GP-200LT firmware V1.8.0, from [Valeton's website](https://www.valeton.net/download/). It comes
+  in a `.zip`: unzip it and use the `GP-200LT Firmware V1.8.0.bin` inside, unmodified. Its expected sha256 is
+  `8f43322dbce7ba08eabca362011b957f496929eaae82ff26e83a43d6d2b6408a`.
+- **From the command line:**
+
+  ```bash
+  python3 apply.py ~/Downloads/"GP-200LT Firmware V1.8.0.bin" patches/gp-200lt/0.1.3a1/gp-snap-lt-0.1.3a1-LT180.patch
+  ```
+- **The MIDI commands** (CC80–83 for the scenes, CC87–90 to delete and the rest) are in the
+  [user guide](GUIDE.md#gp-snap-lt-en).
 
 ### From the command line
 

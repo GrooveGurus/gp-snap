@@ -1,0 +1,48 @@
+{
+  "mod": "gp-snap-lt",
+  "original": {
+    "file": "GP-200LT Firmware V1.8.0.bin",
+    "sha256": "8f43322dbce7ba08eabca362011b957f496929eaae82ff26e83a43d6d2b6408a",
+    "size": 6560436
+  },
+  "versions": [
+    {
+      "version": "0.1.3a1",
+      "name": null,
+      "date": "2026-12-12",
+      "about": "GP-Snap LT 0.1.3a1 V1.8.0",
+      "prerelease": true,
+      "pedal": false,
+      "patch": "patches/gp-200lt/0.1.3a1/gp-snap-lt-0.1.3a1-LT180.patch",
+      "patch_sha256": "003e545c90daa384afaf171fedf9b72d153f426b30e2a497f236e57b26505337",
+      "original_sha256": "8f43322dbce7ba08eabca362011b957f496929eaae82ff26e83a43d6d2b6408a",
+      "package_sha256": "66c7263349090b3e8f7c1dfabd5b0d72be8ed05c780e8ec186f05f1f6beb0896",
+      "title": {
+        "en": "GP-Snap on the GP-200LT, scenes from a MIDI controller",
+        "pt-BR": "GP-Snap na GP-200LT, com cenas pelo controlador MIDI"
+      },
+      "highlights": {
+        "en": [
+          "Four scenes per preset, picked from a MIDI controller (CC80–83), since the GP-200LT has no A–D footswitches.",
+          "Delete a scene with its own CC (CC87–90): the first asks, the second confirms.",
+          "MIDI for the CTRLs of the scene (CC69–72), scene mode (CC84) and banks (CC85/86).",
+          "Everything from GP-Snap 1.0.0: reserve, PRE 2, guest effects, scene display, tuner and tap tempo."
+        ],
+        "pt-BR": [
+          "Quatro cenas por preset, escolhidas pelo controlador MIDI (CC80–83), já que a GP-200LT não tem os footswitches A–D.",
+          "Apague uma cena com o CC dela (CC87–90): o primeiro pergunta, o segundo confirma.",
+          "MIDI para os CTRLs da cena (CC69–72), o modo cena (CC84) e os bancos (CC85/86).",
+          "Tudo do GP-Snap 1.0.0: reserva, PRE 2, efeitos convidados, visor das cenas, afinador e tap tempo."
+        ]
+      },
+      "emulator": {
+        "en": "Boots from scratch on the GP-200LT emulator; every function tested there, by footswitch and MIDI.",
+        "pt-BR": "Liga do zero no emulador da GP-200LT; cada função testada lá, por footswitch e MIDI."
+      },
+      "notice": {
+        "en": "Alpha, not tested on a GP-200LT yet: it only ran on the emulator. Keep the official firmware at hand to go back.",
+        "pt-BR": "Alpha, ainda não testada numa GP-200LT: só rodou no emulador. Tenha o firmware oficial à mão para voltar."
+      }
+    }
+  ]
+}
