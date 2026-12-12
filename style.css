@@ -180,3 +180,15 @@ footer .signature b { margin-left: 8px; font-weight: 700; }
 /* GitHub link in the nav: icon + label */
 nav a.github { display: inline-flex; align-items: center; gap: 6px; }
 nav a.github .gh { flex: none; }
+
+/* MIDI commands of GP-Snap LT (GP-200LT) */
+.midi { margin-top: 24px; padding-top: 40px; border-top: 1px solid rgba(14,13,13,.1); scroll-margin-top: 24px; }
+.midi h2 { margin: 0 0 12px; font-size: 22px; font-weight: 400; letter-spacing: .04em; color: var(--main); }
+.midi h2 b { font-weight: 900; }
+.midi > p { margin: 0 0 20px; color: var(--black); }
+.midi-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.midi-table th { text-align: left; padding: 10px 12px; border-bottom: 2px solid rgba(14,13,13,.15); color: var(--main); }
+.midi-table td { padding: 10px 12px; border-bottom: 1px solid rgba(14,13,13,.08); vertical-align: top; }
+.midi-table td:first-child { white-space: nowrap; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-weight: 700; color: var(--secondary); }
+.midi-note { margin-top: 16px; font-size: 14px; color: rgba(14,13,13,.7); }
+

@@ -159,8 +159,8 @@ Valeton continua reconhecendo o pedal; com uma cena tocando, ele mostra o efeito
 
 ### GP-Snap LT (GP-200LT, alpha)
 
-A GP-200LT não tem os footswitches A–D. No GP-Snap LT, as cenas vêm de um **controlador MIDI**, no canal do
-"MIDI Input Ch" da GLOBAL (DIN ou USB). Cada operação tem o seu CC:
+A GP-200LT não tem os footswitches A–D. No GP-Snap LT, as cenas vêm de um **controlador MIDI**, no canal da
+GLOBAL → MIDI (o Input Ch da entrada USB ou DIN). Cada operação tem o seu CC:
 
 | CC | Comando |
 |---|---|
@@ -169,6 +169,7 @@ A GP-200LT não tem os footswitches A–D. No GP-Snap LT, as cenas vêm de um **
 | 69, 70, 71, 72 | CTRL 1–4. No modo cena, os CTRLs da cena; fora dele, os do pedal. |
 | 84 | Liga e desliga o modo cena. |
 | 85, 86 | Banco − e +, na mesma posição A–D. |
+| 11 | Pedal de expressão por MIDI (o do pedal). A troca de cena mantém o valor dele. |
 
 O controlador manda o CC com valor 127 ao apertar (e 0 ao soltar): o apertar é o comando. Para apagar segurando,
 configure o hold do controlador para mandar o CC de apagar.
@@ -337,8 +338,8 @@ editor still recognizes the pedal; with a scene playing, it shows the scene's ef
 
 ### GP-Snap LT (GP-200LT, alpha)
 
-The GP-200LT has no A–D footswitches. In GP-Snap LT, the scenes come from a **MIDI controller**, on the global
-"MIDI Input Ch" channel (DIN or USB). Each operation has its own CC:
+The GP-200LT has no A–D footswitches. In GP-Snap LT, the scenes come from a **MIDI controller**, on the channel set in
+GLOBAL → MIDI (Input Ch of the USB or the DIN input). Each operation has its own CC:
 
 | CC | Command |
 |---|---|
@@ -347,6 +348,7 @@ The GP-200LT has no A–D footswitches. In GP-Snap LT, the scenes come from a **
 | 69, 70, 71, 72 | CTRL 1–4. In scene mode, the scene's CTRLs; outside it, the pedal's. |
 | 84 | Turns scene mode on and off. |
 | 85, 86 | Bank − and +, at the same A–D position. |
+| 11 | Expression pedal over MIDI (the pedal's own). Switching scenes keeps its value. |
 
 The controller sends the CC with value 127 on press (and 0 on release): the press is the command. To delete by
 holding, set your controller's hold to send the delete CC.

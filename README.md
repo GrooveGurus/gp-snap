@@ -41,7 +41,19 @@ MIDI**. No site, escolha **GP-200LT** no primeiro passo.
   ```bash
   python3 apply.py ~/Downloads/"GP-200LT Firmware V1.8.0.bin" patches/gp-200lt/0.1.3a1/gp-snap-lt-0.1.3a1-LT180.patch
   ```
-- **Os comandos MIDI** (CC80–83 para as cenas, CC87–90 para apagar e o resto) estão no
+- **Os comandos MIDI**, no canal da GLOBAL → MIDI (o Input Ch da entrada USB ou DIN). O comando vale no apertar
+  (valor 127):
+
+  | CC | Comando |
+  |---|---|
+  | 80, 81, 82, 83 | Cena A, B, C, D. No modo cena, toca a cena; tocar de novo a cena ativa volta à base. Fora do modo cena, escolhe o preset A–D do banco. |
+  | 87, 88, 89, 90 | Apagar a cena A, B, C, D. O primeiro abre "Apagar Cena B?" (Knob 1 apaga, Knob 3 cancela); o segundo confirma. |
+  | 69, 70, 71, 72 | CTRL 1–4. No modo cena, os CTRLs da cena; fora dele, os do pedal. |
+  | 84 | Liga e desliga o modo cena. |
+  | 85, 86 | Banco − e +, na mesma posição A–D. |
+  | 11 | Pedal de expressão por MIDI (o do pedal). A troca de cena mantém o valor dele. |
+
+  Para apagar segurando um botão, configure o hold do controlador para mandar o CC de apagar. Mais detalhes no
   [guia de uso](GUIDE.md#gp-snap-lt).
 
 ### Pela linha de comando
@@ -138,7 +150,19 @@ controller**. On the site, pick **GP-200LT** in the first step.
   ```bash
   python3 apply.py ~/Downloads/"GP-200LT Firmware V1.8.0.bin" patches/gp-200lt/0.1.3a1/gp-snap-lt-0.1.3a1-LT180.patch
   ```
-- **The MIDI commands** (CC80–83 for the scenes, CC87–90 to delete and the rest) are in the
+- **The MIDI commands**, on the channel set in GLOBAL → MIDI (Input Ch of the USB or the DIN input). The command
+  fires on the press (value 127):
+
+  | CC | Command |
+  |---|---|
+  | 80, 81, 82, 83 | Scene A, B, C, D. In scene mode, plays the scene; the active scene again goes back to the base. Outside scene mode, picks preset A–D of the bank. |
+  | 87, 88, 89, 90 | Delete scene A, B, C, D. The first asks "Delete Scene B?" (Knob 1 deletes, Knob 3 cancels); the second confirms. |
+  | 69, 70, 71, 72 | CTRL 1–4. In scene mode, the scene's CTRLs; outside it, the pedal's. |
+  | 84 | Turns scene mode on and off. |
+  | 85, 86 | Bank − and +, at the same A–D position. |
+  | 11 | Expression pedal over MIDI (the pedal's own). Switching scenes keeps its value. |
+
+  To delete by holding a button, set your controller's hold to send the delete CC. More in the
   [user guide](GUIDE.md#gp-snap-lt-en).
 
 ### From the command line
