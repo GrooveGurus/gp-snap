@@ -40,7 +40,8 @@
       "emulator": {
         "en": "Passed 242 automated tests and boots from scratch, including over the memory of a pedal running the original system.",
         "pt-BR": "Aprovada em 242 testes automáticos e ligando do zero, inclusive sobre a memória de um pedal com o sistema original."
-      }
+      },
+      "notice": null
     }
   ]
 }

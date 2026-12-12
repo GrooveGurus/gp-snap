@@ -155,6 +155,30 @@ Valeton continua reconhecendo o pedal; com uma cena tocando, ele mostra o efeito
 - Um registro de cenas danificado é ignorado, nunca apagado: aquele preset fica sem cenas até você gravar uma.
 - As mensagens na tela da 1.0.0 são em português.
 
+<a id="gp-snap-lt"></a>
+
+### GP-Snap LT (GP-200LT, alpha)
+
+A GP-200LT não tem os footswitches A–D. No GP-Snap LT, as cenas vêm de um **controlador MIDI**, no canal do
+"MIDI Input Ch" da GLOBAL (DIN ou USB). Cada operação tem o seu CC:
+
+| CC | Comando |
+|---|---|
+| 80, 81, 82, 83 | Cena A, B, C, D. No modo cena, toca a cena; tocar de novo a cena ativa volta à base. Fora do modo cena, escolhe o preset A–D do banco. |
+| 87, 88, 89, 90 | Apagar a cena A, B, C, D. O primeiro abre "Apagar Cena B?" (Knob 1 apaga, Knob 3 cancela); o segundo confirma. |
+| 69, 70, 71, 72 | CTRL 1–4. No modo cena, os CTRLs da cena; fora dele, os do pedal. |
+| 84 | Liga e desliga o modo cena. |
+| 85, 86 | Banco − e +, na mesma posição A–D. |
+
+O controlador manda o CC com valor 127 ao apertar (e 0 ao soltar): o apertar é o comando. Para apagar segurando,
+configure o hold do controlador para mandar o CC de apagar.
+
+No pedal, PATCH−, PATCH+, CTRL e TAP viram os CTRL 1–4 da cena no modo cena, e dois toques rápidos no CTRL ligam e
+desligam o modo cena. Gravar é igual: segure o PARA na cena. Como a GP-200LT não tem os LEDs de A–D, a cena ativa
+aparece no visor das cenas (GLOBAL → Display → Display Mode "Patch").
+
+> **Alpha, ainda não testada numa GP-200LT.** Se algo der errado, grave o firmware oficial V1.8.0.
+
 <p align="right"><a href="#portugues">↑ Português</a> | <a href="#english">English</a></p>
 
 ---
@@ -308,5 +332,29 @@ editor still recognizes the pedal; with a scene playing, it shows the scene's ef
 - Up to **42 presets** with scenes or PRE 2.
 - A damaged scene record is ignored, never deleted: that preset has no scenes until you save one.
 - The on-screen messages in 1.0.0 are in Portuguese.
+
+<a id="gp-snap-lt-en"></a>
+
+### GP-Snap LT (GP-200LT, alpha)
+
+The GP-200LT has no A–D footswitches. In GP-Snap LT, the scenes come from a **MIDI controller**, on the global
+"MIDI Input Ch" channel (DIN or USB). Each operation has its own CC:
+
+| CC | Command |
+|---|---|
+| 80, 81, 82, 83 | Scene A, B, C, D. In scene mode, plays the scene; the active scene again goes back to the base. Outside scene mode, picks preset A–D of the bank. |
+| 87, 88, 89, 90 | Delete scene A, B, C, D. The first asks "Delete Scene B?" (Knob 1 deletes, Knob 3 cancels); the second confirms. |
+| 69, 70, 71, 72 | CTRL 1–4. In scene mode, the scene's CTRLs; outside it, the pedal's. |
+| 84 | Turns scene mode on and off. |
+| 85, 86 | Bank − and +, at the same A–D position. |
+
+The controller sends the CC with value 127 on press (and 0 on release): the press is the command. To delete by
+holding, set your controller's hold to send the delete CC.
+
+On the pedal, PATCH−, PATCH+, CTRL and TAP become the scene's CTRL 1–4 in scene mode, and a quick double tap on
+CTRL turns scene mode on and off. Saving works the same: hold PARA on the scene. Since the GP-200LT has no A–D LEDs,
+the active scene shows on the scene display (GLOBAL → Display → Display Mode "Patch").
+
+> **Alpha, not tested on a GP-200LT yet.** If anything goes wrong, flash the official firmware V1.8.0.
 
 <p align="right"><a href="#portugues">Português</a> | <a href="#english">↑ English</a></p>

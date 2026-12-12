@@ -1,0 +1,27 @@
+{
+  "mod": "gp-snap-lt",
+  "version": "0.1.3a1",
+  "about": "GP-Snap LT 0.1.3a1 V1.8.0",
+  "date": "2026-12-12",
+  "firmware": "LT180",
+  "original": {
+    "file": "GP-200LT Firmware V1.8.0.bin",
+    "sha256": "8f43322dbce7ba08eabca362011b957f496929eaae82ff26e83a43d6d2b6408a",
+    "size": 6560436
+  },
+  "package": {
+    "sha256": "66c7263349090b3e8f7c1dfabd5b0d72be8ed05c780e8ec186f05f1f6beb0896",
+    "size": 6718336
+  },
+  "patch": {
+    "file": "gp-snap-lt-0.1.3a1-LT180.patch",
+    "sha256": "003e545c90daa384afaf171fedf9b72d153f426b30e2a497f236e57b26505337",
+    "size": 144716,
+    "format": 1
+  },
+  "credits": "coletivo Groove Gurus",
+  "validation": {
+    "emulator": "ok",
+    "pedal": null
+  }
+}

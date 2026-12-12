@@ -2,14 +2,27 @@
 
 <p align="center"><a href="#portugues">Português</a> | <a href="#english">English</a></p>
 
-The version appears in GLOBAL → About ("GP-Snap 1.0.0 V1.8.2"). Every version is built from the official GP-200
-firmware V1.8.2.
+The version appears in GLOBAL → About ("GP-Snap 1.0.0 V1.8.2"). Every GP-Snap version is built from the official
+GP-200 firmware V1.8.2; GP-Snap LT versions ("LT …") from the official GP-200LT firmware V1.8.0.
 
 ---
 
 <a id="portugues"></a>
 
 ## Português
+
+### LT 0.1.3a1 · 2026-12-12 · GP-200LT (alpha)
+
+Primeira versão do **GP-Snap LT**, para a GP-200LT (firmware oficial V1.8.0). É uma **alpha**: rodou só no emulador
+e ainda não foi testada numa GP-200LT. About: "GP-Snap LT 0.1.3a1 V1.8.0".
+
+- **Cenas pelo controlador MIDI:** a GP-200LT não tem A–D, então CC80–83 tocam as cenas A–D e CC87–90 as apagam (o
+  primeiro pergunta, o segundo confirma).
+- **MIDI para o resto:** CTRL 1–4 da cena (CC69–72), modo cena (CC84) e banco − e + (CC85 e CC86).
+- **No pedal:** PATCH−, PATCH+, CTRL e TAP viram os CTRL 1–4 da cena; dois toques no CTRL ligam o modo cena.
+- **Tudo do GP-Snap 1.0.0:** reserva do PRE, do AMP e do CAB, PRE 2, efeitos convidados, visor das cenas, tap tempo,
+  afinador de ±1,5 cent e a animação de boot.
+- **EXP por MIDI (CC11):** a troca de cena mantém o valor do último CC11.
 
 ### 1.0.0 · 2026-11-27
 
@@ -42,6 +55,20 @@ PRE 2 na base e pisar numa cena). Se acontecer, desligue o PRE 2 nesse preset.
 <a id="english"></a>
 
 ## English
+
+### LT 0.1.3a1 · 2026-12-12 · GP-200LT (alpha)
+
+The first version of **GP-Snap LT**, for the GP-200LT (official firmware V1.8.0). It is an **alpha**: it only ran
+on the emulator and hasn't been tested on a GP-200LT yet. About: "GP-Snap LT 0.1.3a1 V1.8.0".
+
+- **Scenes from a MIDI controller:** the GP-200LT has no A–D, so CC80–83 play scenes A–D and CC87–90 delete them
+  (the first asks, the second confirms).
+- **MIDI for the rest:** the scene's CTRL 1–4 (CC69–72), scene mode (CC84) and bank − and + (CC85 and CC86).
+- **On the pedal:** PATCH−, PATCH+, CTRL and TAP become the scene's CTRL 1–4; a double tap on CTRL turns scene mode
+  on.
+- **Everything from GP-Snap 1.0.0:** PRE, AMP and CAB reserve, PRE 2, guest effects, the scene display, tap tempo,
+  the ±1.5-cent tuner and the boot animation.
+- **EXP over MIDI (CC11):** switching scenes keeps the value of the last CC11.
 
 ### 1.0.0 · 2026-11-27
 
