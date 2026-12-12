@@ -5,7 +5,11 @@
 const TEXT = {
   "en": {
     navAbout: "About GP-Snap", navFaq: "FAQ",
-    navMidi: "MIDI",
+    navMidi: "MIDI", navThanks: "Thanks",
+    thanksTitle: "OUR <b>THANKS</b>",
+    thanksIntro: "GP-Snap stands on the work of a community that took the GP-200 and its siblings apart, wrote down what it found and shared it. These are the projects we studied along the way. Thank you to everyone who builds them.",
+    thanksNote: "Each project belongs to its authors and has its own license. Know one that should be here? <a href=\"https://github.com/GrooveGurus/gp-snap/issues\" target=\"_blank\" rel=\"noopener\">Tell us on GitHub</a>.",
+    thanksFirmware: "Firmware", thanksProtocol: "USB, MIDI and editors", thanksPresets: "Presets", thanksNeighbor: "Other Valeton pedals",
     midiTitle: "MIDI <b>COMMANDS</b> · GP-200LT",
     midiIntro: "The GP-200LT has no A–D footswitches, so in GP-Snap LT the scenes come from a MIDI controller. Each operation has its own CC, on the channel set in GLOBAL → MIDI (Input Ch of the USB or the DIN input). The command fires on the press (value 127).",
     midiCc: "CC", midiCommand: "Command",
@@ -58,7 +62,11 @@ const TEXT = {
   },
   "pt-BR": {
     navAbout: "O GP-Snap", navFaq: "FAQ",
-    navMidi: "MIDI",
+    navMidi: "MIDI", navThanks: "Agradecimentos",
+    thanksTitle: "NOSSOS <b>AGRADECIMENTOS</b>",
+    thanksIntro: "O GP-Snap se apoia no trabalho de uma comunidade que abriu o GP-200 e os seus irmãos, anotou o que encontrou e compartilhou. Estes são os projetos que estudamos pelo caminho. Obrigado a todo mundo que os constrói.",
+    thanksNote: "Cada projeto é dos seus autores e tem a sua própria licença. Conhece um que deveria estar aqui? <a href=\"https://github.com/GrooveGurus/gp-snap/issues\" target=\"_blank\" rel=\"noopener\">Conte pra gente no GitHub</a>.",
+    thanksFirmware: "Firmware", thanksProtocol: "USB, MIDI e editores", thanksPresets: "Presets", thanksNeighbor: "Outros pedais da Valeton",
     midiTitle: "COMANDOS <b>MIDI</b> · GP-200LT",
     midiIntro: "A GP-200LT não tem os footswitches A–D, então no GP-Snap LT as cenas vêm de um controlador MIDI. Cada operação tem o seu CC, no canal de GLOBAL → MIDI (o Input Ch da entrada USB ou DIN). O comando vale no apertar (valor 127).",
     midiCc: "CC", midiCommand: "Comando",
@@ -121,6 +129,65 @@ const MODELS = [
   { id: "gp-200lt", name: "GP-200LT", catalog: "versions-gp-200lt.json", image: "assets/model-gp-200lt.svg", about: "modelGp200lt",
     step2Help: "step2HelpLt", step2Drop: "step2DropLt", suffix: "LT180", fw: "V1.8.0" },
 ];
+// Community projects we studied (gp-200-re: research/externos/projetos.toml), by group.
+const THANKS = [
+  { group: "thanksFirmware", items: [
+    { name: "GP-200 Reverse Engineering", by: "gp200-reversing.hashnode.dev", url: "https://gp200-reversing.hashnode.dev/",
+      en: "The deep dive into the GP-200 firmware: updater, flash, front panel, DSP load and record store. Much of what we know started here.",
+      "pt-BR": "O mergulho no firmware do GP-200: updater, flash, painel, carga do DSP e record store. Muito do que sabemos começou aqui." },
+    { name: "GP-200 Patcher", by: "tntexplosivesltd", url: "https://github.com/tntexplosivesltd/gp200-patcher",
+      en: "Firmware mods for tap tempo, fast patch switching, labels, languages and more.",
+      "pt-BR": "Mods de firmware para tap tempo, troca rápida de patch, rótulos, idiomas e mais." },
+    { name: "GP-200 Firmware Mods", by: "Goaltoday", url: "https://github.com/Goaltoday/GP-200-FIRMWARE-MODS",
+      en: "Custom firmware with NAM, Dual Chain, scenes, trails and DSP load: proof of how far the pedal can go.",
+      "pt-BR": "Firmware Custom com NAM, Dual Chain, cenas, trails e carga do DSP: a prova de até onde o pedal vai." },
+    { name: "GP-200 Firmware Mods", by: "smallbutfine", url: "https://github.com/smallbutfine/GP-200-FIRMWARE-MODS",
+      en: "Where the Custom firmware configurator began.",
+      "pt-BR": "Onde nasceu o configurador do firmware Custom." },
+    { name: "GP-200 English Patch", by: "lshug", url: "https://github.com/lshug/valeton-gp200-english-patch",
+      en: "English text for the Chinese firmware of the GP-200, LT and JR, and how the string tables fit.",
+      "pt-BR": "Textos em inglês para o firmware chinês do GP-200, LT e JR, e como as tabelas de strings cabem." },
+  ] },
+  { group: "thanksProtocol", items: [
+    { name: "gp200-linux", by: "geordyd", url: "https://github.com/geordyd/gp200-linux",
+      en: "Editor and firmware updater for Linux, in Rust, with the updater and editor protocols written down.",
+      "pt-BR": "Editor e atualizador de firmware para Linux, em Rust, com os protocolos do updater e do editor documentados." },
+    { name: "VLTN Tone Studio", by: "grzmol", url: "https://github.com/grzmol/VLTN-Tone-Studio",
+      en: "Editor over USB MIDI: the editor's SysEx commands and live preset reading and writing.",
+      "pt-BR": "Editor por USB MIDI: os comandos SysEx do editor e a leitura e gravação de presets ao vivo." },
+    { name: "GP-200 Studio", by: "kabir0st", url: "https://github.com/kabir0st/gp200-studio",
+      en: "Editor and looper in the browser, over Web MIDI.",
+      "pt-BR": "Editor e looper no navegador, por Web MIDI." },
+    { name: "GP200 NAM Data Analysis", by: "dax99993", url: "https://github.com/dax99993/GP200-NAM-Data-analysis",
+      en: "How the GP-200 imports NAM captures (SnapTone).",
+      "pt-BR": "Como o GP-200 importa capturas NAM (SnapTone)." },
+    { name: "Valeton Unlocker", by: "flameshikari", url: "https://github.com/flameshikari/valeton-unlocker",
+      en: "Language unlock over USB and Bluetooth, without reflashing.",
+      "pt-BR": "Liberação de idioma por USB e Bluetooth, sem regravar o firmware." },
+    { name: "Valeton Unlocker", by: "Hykni", url: "https://github.com/Hykni/valeton-unlocker",
+      en: "Another take on the language unlock.",
+      "pt-BR": "Outra implementação da liberação de idioma." },
+  ] },
+  { group: "thanksPresets", items: [
+    { name: "PRSTDecoder", by: "mikeliddle", url: "https://github.com/mikeliddle/PRSTDecoder",
+      en: "Decoder for the .prst preset format.",
+      "pt-BR": "Decodificador do formato de preset .prst." },
+    { name: "gp200-toolkit", by: "fisgonone", url: "https://github.com/fisgonone/gp200-toolkit",
+      en: "YAML ⇄ .prst, with all 305 effects and their parameters.",
+      "pt-BR": "YAML ⇄ .prst, com os 305 efeitos e os seus parâmetros." },
+  ] },
+  { group: "thanksNeighbor", items: [
+    { name: "OpenGP5", by: "OpenGP5", url: "https://github.com/OpenGP5/OpenGP5",
+      en: "Open firmware for the GP-5, with ideas on simulation, fonts and flashing from the browser.",
+      "pt-BR": "Firmware aberto do GP-5, com ideias de simulação, fontes e gravação pelo navegador." },
+    { name: "NAM Loader", by: "OpenGP5", url: "https://github.com/OpenGP5/NAM-Loader",
+      en: "Native NAM A2 Lite on the GP-5.",
+      "pt-BR": "NAM A2 Lite nativo no GP-5." },
+    { name: "Valeton English Patch", by: "kosmo-sys", url: "https://github.com/kosmo-sys/valeton-english-patch",
+      en: "Translation of Valeton firmware: GP-50, and the GP-200 as an experiment.",
+      "pt-BR": "Tradução de firmware da Valeton: GP-50, e o GP-200 como experimento." },
+  ] },
+];
 let model = MODELS.find((m) => m.id === localStorage.getItem("gpsnap-model")) || MODELS[0];
 let catalog = null;      // the chosen model's versions.json
 let selected = null;     // the chosen entry of catalog.versions
@@ -149,6 +216,7 @@ function applyLanguage() {
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   renderModels();
   renderVersions();
+  renderThanks();
   if (!$("versions-empty").hidden) showNoVersions();
   if (patch) setStatus("patch-status", "ok", t("patchOk") + escapeHtml(patch.header.about || patch.header.version));
   if (firmware) setStatus("firmware-status", "ok", t("firmwareOk"));
@@ -201,6 +269,16 @@ function buildRelease(p, official) {
   }
   if (w !== out.length) throw new Error("size " + w);
   return out;
+}
+
+// The thanks section: one block per group, one card per project.
+function renderThanks() {
+  $("thanks-groups").innerHTML = THANKS.map((g) => `<div class="thanks-group">
+    <h3>${t(g.group)}</h3>
+    <ul>${g.items.map((p) => `<li><a href="${p.url}" target="_blank" rel="noopener">${escapeHtml(p.name)}</a>
+      <span class="thanks-by">${escapeHtml(p.by)}</span>
+      <span class="thanks-about">${escapeHtml(localized(p))}</span></li>`).join("")}</ul>
+  </div>`).join("");
 }
 
 function renderModels() {
