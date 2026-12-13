@@ -31,7 +31,7 @@ This guide covers **GP-Snap 1.0.0**. GLOBAL → About shows the version installe
 Cada preset ganha **quatro cenas**, nos footswitches A–D. Uma cena é uma variação do preset salvo (a **base**): quais
 blocos estão ligados, os parâmetros, o volume e o BPM. Com a base, são cinco sons por preset.
 
-**Dois toques rápidos no CTRL1** ligam e desligam o modo cena. Com ele desligado, o pedal funciona como o original, e
+**Dois toques rápidos no CTRL** (o footswitch com "CTRL" na carcaça; nas configurações do pedal, o CTRL 3) ligam e desligam o modo cena. Com ele desligado, o pedal funciona como o original, e
 ao ligar o pedal o modo começa sempre desligado.
 
 <a id="tocar-as-cenas"></a>
@@ -81,7 +81,7 @@ apaga; **Knob 3**, o **BACK**, qualquer footswitch ou 5 s sem resposta cancelam.
 
 ### CTRLs de cada cena
 
-No modo cena, **BANK−, BANK+ e CTRL1** viram os **CTRL 1, 2 e 3 da cena**. Os blocos de cada um vêm de Patch
+No modo cena, **BANK−, BANK+ e CTRL** viram os **CTRL 1, 2 e 3 da cena**. Os blocos de cada um vêm de Patch
 Settings → CTRL Settings e ficam na cena quando você segura o PARA.
 
 - LED amarelo: CTRL ligado; vermelho: desligado; apagado: CTRL sem blocos.
@@ -209,7 +209,7 @@ aparece no visor das cenas (GLOBAL → Display → Display Mode "Patch").
 Each preset gets **four scenes**, on footswitches A–D. A scene is a variation of the saved preset (the **base**): which
 blocks are on, the parameters, the volume and the BPM. With the base, that's five sounds per preset.
 
-**Double-tap CTRL1** to turn scene mode on and off. With it off, the pedal works like stock, and scene mode is always
+**Double-tap CTRL** (the footswitch labeled "CTRL" on the case; CTRL 3 in the pedal's settings) to turn scene mode on and off. With it off, the pedal works like stock, and scene mode is always
 off when the pedal powers on.
 
 <a id="playing-scenes"></a>
@@ -260,7 +260,7 @@ change.
 
 ### CTRLs per scene
 
-In scene mode, **BANK−, BANK+ and CTRL1** become the scene's **CTRL 1, 2 and 3**. Each one's blocks come from Patch
+In scene mode, **BANK−, BANK+ and CTRL** become the scene's **CTRL 1, 2 and 3**. Each one's blocks come from Patch
 Settings → CTRL Settings and are stored in the scene when you hold PARA.
 
 - Yellow LED: CTRL on; red: off; dark: CTRL with no blocks.
