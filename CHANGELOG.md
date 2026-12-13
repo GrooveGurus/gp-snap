@@ -39,11 +39,11 @@ Primeira versão com o nome GP-Snap, feita pelo coletivo Groove Gurus. Testada n
 GP-200.
 
 **Funções**
-- **Cenas:** quatro cenas por preset nos footswitches A–D, mais a base: cinco sons por preset. Dois toques no CTRL1
+- **Cenas:** quatro cenas por preset nos footswitches A–D, mais a base: cinco sons por preset. Dois toques no CTRL
   ligam o modo cena; segurar o PARA grava, segurar A–D apaga. Cada cena tem a sua cor.
 - **Troca sem silêncio, com cauda:** o delay e o reverb que a cena desliga saem em fade.
 - **Reserva do PRE, do AMP e do CAB:** um efeito diferente por cena nesses módulos.
-- **CTRL por cena:** BANK−, BANK+ e CTRL1 viram três CTRLs de cada cena, e o TAP pode ser o quarto.
+- **CTRL por cena:** BANK−, BANK+ e CTRL viram três CTRLs de cada cena, e o TAP pode ser o quarto.
 - **Nome do efeito nos footswitches:** "Boost" no lugar de "CTRL 1", no Display Mode "Footswitch".
 - **Visor das cenas:** nomes das cenas, fileira dos CTRLs, medidor de volume estéreo com o pico em dB e a carga do DSP.
 - **Tap tempo global:** o tempo batido continua valendo ao trocar de preset.
@@ -94,11 +94,11 @@ The first version named GP-Snap, by the Groove Gurus collective. Tested on the e
 the GP-200.
 
 **Features**
-- **Scenes:** four scenes per preset on footswitches A–D, plus the base: five sounds per preset. Double-tap CTRL1 to
+- **Scenes:** four scenes per preset on footswitches A–D, plus the base: five sounds per preset. Double-tap CTRL to
   turn scene mode on; hold PARA to save, hold A–D to delete. Each scene has its color.
 - **Gapless switching, with tails:** a delay or reverb the scene turns off fades out.
 - **PRE, AMP and CAB reserve:** a different effect per scene in these modules.
-- **CTRL per scene:** BANK−, BANK+ and CTRL1 become three CTRLs for each scene, and TAP can be the fourth.
+- **CTRL per scene:** BANK−, BANK+ and CTRL become three CTRLs for each scene, and TAP can be the fourth.
 - **Effect names on the footswitches:** "Boost" instead of "CTRL 1", in Display Mode "Footswitch".
 - **Scene display:** scene names, the CTRL row, a stereo level meter with the peak in dB, and the DSP load.
 - **Global tap tempo:** the tapped tempo carries over when you change presets.
