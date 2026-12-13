@@ -7,6 +7,42 @@
   },
   "versions": [
     {
+      "version": "0.1.4a1",
+      "name": null,
+      "date": "2026-12-12",
+      "about": "GP-Snap LT 0.1.4a1 V1.8.0",
+      "prerelease": true,
+      "pedal": false,
+      "patch": "patches/gp-200lt/0.1.4a1/gp-snap-lt-0.1.4a1-LT180.patch",
+      "patch_sha256": "f25c4b4c4117d6fc61d93e802a88ec8f8e03c0a4e97809f6997e58e2058b4bad",
+      "original_sha256": "8f43322dbce7ba08eabca362011b957f496929eaae82ff26e83a43d6d2b6408a",
+      "package_sha256": "8184e5996585f2f75eb2301663b0e87a9affc9bc3a6922d50577febdb328ea53",
+      "title": {
+        "en": "Fix: the pedal no longer freezes with the PRE in a scene",
+        "pt-BR": "Correção: o pedal não congela mais com o PRE numa cena"
+      },
+      "highlights": {
+        "en": [
+          "Fixed: in scene mode, switching the PRE effect in the list or turning it on (by button or MIDI) froze the pedal. Thanks to @vallsantos_ofc, who found and reported it.",
+          "Everything else as in 0.1.3a1: scenes from a MIDI controller (CC80–83), delete by CC (CC87–90), scene CTRLs, scene mode and banks by MIDI.",
+          "Everything from GP-Snap 1.0.0: reserve, PRE 2, guest effects, scene display, tuner and tap tempo."
+        ],
+        "pt-BR": [
+          "Corrigido: no modo cena, trocar o efeito do PRE na lista ou ligá-lo (pelo botão ou pelo MIDI) congelava o pedal. Obrigado ao @vallsantos_ofc, que achou e reportou.",
+          "O resto igual à 0.1.3a1: cenas pelo controlador MIDI (CC80–83), apagar por CC (CC87–90), CTRLs da cena, modo cena e bancos pelo MIDI.",
+          "Tudo do GP-Snap 1.0.0: reserva, PRE 2, efeitos convidados, visor das cenas, afinador e tap tempo."
+        ]
+      },
+      "emulator": {
+        "en": "Boots from scratch on the GP-200LT emulator; all 124 PRE effects switched and turned on in a scene without freezing.",
+        "pt-BR": "Liga do zero no emulador da GP-200LT; os 124 efeitos do PRE trocados e ligados numa cena, sem travar."
+      },
+      "notice": {
+        "en": "Alpha, not tested on a GP-200LT yet: it only ran on the emulator. Keep the official firmware at hand to go back.",
+        "pt-BR": "Alpha, ainda não testada numa GP-200LT: só rodou no emulador. Tenha o firmware oficial à mão para voltar."
+      }
+    },
+    {
       "version": "0.1.3a1",
       "name": null,
       "date": "2026-12-12",

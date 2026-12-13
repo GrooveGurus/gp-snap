@@ -11,6 +11,15 @@ GP-200 firmware V1.8.2; GP-Snap LT versions ("LT …") from the official GP-200L
 
 ## Português
 
+### LT 0.1.4a1 · 2026-12-12 · GP-200LT (alpha)
+
+Correção. About: "GP-Snap LT 0.1.4a1 V1.8.0". Alpha: rodou só no emulador.
+
+- **Corrigido:** no modo cena, com uma cena ativa, trocar o efeito do PRE na lista ou ligá-lo (pelo botão ou pelo
+  controlador MIDI) congelava o pedal. Na GP-200LT, a reserva do PRE ficava num espaço da memória que o firmware ainda
+  usa; agora fica num espaço livre. Obrigado ao **@vallsantos_ofc**, que achou, detalhou e reportou o bug.
+- O resto é igual à 0.1.3a1.
+
 ### LT 0.1.3a1 · 2026-12-12 · GP-200LT (alpha)
 
 Primeira versão do **GP-Snap LT**, para a GP-200LT (firmware oficial V1.8.0). É uma **alpha**: rodou só no emulador
@@ -55,6 +64,15 @@ PRE 2 na base e pisar numa cena). Se acontecer, desligue o PRE 2 nesse preset.
 <a id="english"></a>
 
 ## English
+
+### LT 0.1.4a1 · 2026-12-12 · GP-200LT (alpha)
+
+A fix. About: "GP-Snap LT 0.1.4a1 V1.8.0". Alpha: it only ran on the emulator.
+
+- **Fixed:** in scene mode, with a scene active, switching the PRE effect in the list or turning it on (by button or
+  MIDI controller) froze the pedal. On the GP-200LT, the PRE reserve sat in a memory area the firmware still uses; it
+  now sits in a free one. Thanks to **@vallsantos_ofc**, who found, described and reported the bug.
+- Everything else is the same as 0.1.3a1.
 
 ### LT 0.1.3a1 · 2026-12-12 · GP-200LT (alpha)
 
