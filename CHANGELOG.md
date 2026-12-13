@@ -11,7 +11,7 @@ GP-200 firmware V1.8.2; GP-Snap LT versions ("LT …") from the official GP-200L
 
 ## Português
 
-### LT 0.1.4a1 · 2026-12-12 · GP-200LT (alpha)
+### LT 0.1.4a1 · 2026-12-13 · GP-200LT (alpha)
 
 Correção. About: "GP-Snap LT 0.1.4a1 V1.8.0". Alpha: rodou só no emulador.
 
@@ -65,7 +65,7 @@ PRE 2 na base e pisar numa cena). Se acontecer, desligue o PRE 2 nesse preset.
 
 ## English
 
-### LT 0.1.4a1 · 2026-12-12 · GP-200LT (alpha)
+### LT 0.1.4a1 · 2026-12-13 · GP-200LT (alpha)
 
 A fix. About: "GP-Snap LT 0.1.4a1 V1.8.0". Alpha: it only ran on the emulator.
 
