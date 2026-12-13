@@ -129,7 +129,7 @@ const MODELS = [
   { id: "gp-200lt", name: "GP-200LT", catalog: "versions-gp-200lt.json", image: "assets/model-gp-200lt.svg", about: "modelGp200lt",
     step2Help: "step2HelpLt", step2Drop: "step2DropLt", suffix: "LT180", fw: "V1.8.0" },
 ];
-// Community projects we studied (gp-200-re: research/externos/projetos.toml), by group.
+// Community projects we studied, by group.
 const THANKS = [
   { group: "thanksFirmware", items: [
     { name: "GP-200 Reverse Engineering", by: "gp200-reversing.hashnode.dev", url: "https://gp200-reversing.hashnode.dev/",
