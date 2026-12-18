@@ -11,6 +11,18 @@ GP-200 firmware V1.8.2; GP-Snap LT versions ("LT …") from the official GP-200L
 
 ## Português
 
+### LT 0.1.5a1 · 2026-12-18 · GP-200LT (alpha)
+
+Correções. About: "GP-Snap LT 0.1.5a1 V1.8.0". Alpha: rodou só no emulador.
+
+- **Corrigido:** com um controlador que alterna 127 e 0 a cada pisada (latch, como a Chocolate Plus), voltar à base
+  pelos CC80–83 levava até quatro toques. O GP-Snap LT agora reconhece o tipo do controlador (momentâneo, latch ou só
+  127): um toque chama a cena e o seguinte volta à base, sem configurar nada.
+- **Corrigido:** com o pedal num idioma que não é o inglês, o monitor do DSP mostrava só o quadro azul, sem "DSP" e a
+  carga. Os rótulos "PRE 2", "ON" e "OFF" também sumiam. Agora usam a fonte do GP-Snap, igual em todos os idiomas.
+- Obrigado a **@gabrieloliv3_** e **@gadielbmlima** pelo feedback que levou a estas correções.
+- O resto é igual à 0.1.4a1.
+
 ### LT 0.1.4a1 · 2026-12-13 · GP-200LT (alpha)
 
 Correção. About: "GP-Snap LT 0.1.4a1 V1.8.0". Alpha: rodou só no emulador.
@@ -64,6 +76,19 @@ PRE 2 na base e pisar numa cena). Se acontecer, desligue o PRE 2 nesse preset.
 <a id="english"></a>
 
 ## English
+
+### LT 0.1.5a1 · 2026-12-18 · GP-200LT (alpha)
+
+Fixes. About: "GP-Snap LT 0.1.5a1 V1.8.0". Alpha: it only ran on the emulator.
+
+- **Fixed:** with a controller that alternates 127 and 0 on each press (latch, like the Chocolate Plus), going back to
+  the base with CC80–83 took up to four taps. GP-Snap LT now detects the controller type (momentary, latch or 127
+  only): one tap plays the scene and the next goes back to the base, with nothing to set up.
+- **Fixed:** with the pedal in a language other than English, the DSP monitor showed only the blue box, without
+  "DSP" and the load. The "PRE 2", "ON" and "OFF" labels went missing too. They now use the GP-Snap font, the same in
+  every language.
+- Thanks to **@gabrieloliv3_** and **@gadielbmlima** for the feedback behind these fixes.
+- Everything else is the same as 0.1.4a1.
 
 ### LT 0.1.4a1 · 2026-12-13 · GP-200LT (alpha)
 

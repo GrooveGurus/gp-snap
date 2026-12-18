@@ -171,7 +171,8 @@ GLOBAL → MIDI (o Input Ch da entrada USB ou DIN). Cada operação tem o seu CC
 | 85, 86 | Banco − e +, na mesma posição A–D. |
 | 11 | Pedal de expressão por MIDI (o do pedal). A troca de cena mantém o valor dele. |
 
-O controlador manda o CC com valor 127 ao apertar (e 0 ao soltar): o apertar é o comando. Para apagar segurando,
+Uma pisada é um comando, em qualquer controlador: o GP-Snap LT reconhece se ele manda 127 ao apertar e 0 ao soltar
+(momentâneo), se alterna 127 e 0 a cada pisada (latch) ou se manda só 127. Para apagar segurando,
 configure o hold do controlador para mandar o CC de apagar.
 
 No pedal, PATCH−, PATCH+, CTRL e TAP viram os CTRL 1–4 da cena no modo cena, e dois toques rápidos no CTRL ligam e
@@ -350,7 +351,8 @@ GLOBAL → MIDI (Input Ch of the USB or the DIN input). Each operation has its o
 | 85, 86 | Bank − and +, at the same A–D position. |
 | 11 | Expression pedal over MIDI (the pedal's own). Switching scenes keeps its value. |
 
-The controller sends the CC with value 127 on press (and 0 on release): the press is the command. To delete by
+One press is one command, on any controller: GP-Snap LT detects whether it sends 127 on press and 0 on release
+(momentary), alternates 127 and 0 on each press (latch) or sends 127 only. To delete by
 holding, set your controller's hold to send the delete CC.
 
 On the pedal, PATCH−, PATCH+, CTRL and TAP become the scene's CTRL 1–4 in scene mode, and a quick double tap on

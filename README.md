@@ -39,10 +39,10 @@ MIDI**. No site, escolha **GP-200LT** no primeiro passo.
 - **Pela linha de comando:**
 
   ```bash
-  python3 apply.py ~/Downloads/"GP-200LT Firmware V1.8.0.bin" patches/gp-200lt/0.1.4a1/gp-snap-lt-0.1.4a1-LT180.patch
+  python3 apply.py ~/Downloads/"GP-200LT Firmware V1.8.0.bin" patches/gp-200lt/0.1.5a1/gp-snap-lt-0.1.5a1-LT180.patch
   ```
-- **Os comandos MIDI**, no canal da GLOBAL → MIDI (o Input Ch da entrada USB ou DIN). O comando vale no apertar
-  (valor 127):
+- **Os comandos MIDI**, no canal da GLOBAL → MIDI (o Input Ch da entrada USB ou DIN). Uma pisada é um comando, em
+  qualquer controlador (momentâneo, latch ou só 127):
 
   | CC | Comando |
   |---|---|
@@ -184,10 +184,10 @@ controller**. On the site, pick **GP-200LT** in the first step.
 - **From the command line:**
 
   ```bash
-  python3 apply.py ~/Downloads/"GP-200LT Firmware V1.8.0.bin" patches/gp-200lt/0.1.4a1/gp-snap-lt-0.1.4a1-LT180.patch
+  python3 apply.py ~/Downloads/"GP-200LT Firmware V1.8.0.bin" patches/gp-200lt/0.1.5a1/gp-snap-lt-0.1.5a1-LT180.patch
   ```
-- **The MIDI commands**, on the channel set in GLOBAL → MIDI (Input Ch of the USB or the DIN input). The command
-  fires on the press (value 127):
+- **The MIDI commands**, on the channel set in GLOBAL → MIDI (Input Ch of the USB or the DIN input). One press is one
+  command, on any controller (momentary, latch or 127 only):
 
   | CC | Command |
   |---|---|
