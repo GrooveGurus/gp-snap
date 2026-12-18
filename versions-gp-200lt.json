@@ -7,6 +7,44 @@
   },
   "versions": [
     {
+      "version": "0.1.5a1",
+      "name": null,
+      "date": "2026-12-18",
+      "about": "GP-Snap LT 0.1.5a1 V1.8.0",
+      "prerelease": true,
+      "pedal": false,
+      "patch": "patches/gp-200lt/0.1.5a1/gp-snap-lt-0.1.5a1-LT180.patch",
+      "patch_sha256": "b55c16a0954188a61e11be22db5f648a156372a6eb2be74759a43292cca750e6",
+      "original_sha256": "8f43322dbce7ba08eabca362011b957f496929eaae82ff26e83a43d6d2b6408a",
+      "package_sha256": "e49e7ad098a145641f00e94ed28ec8fe41cb15f59b348d4a4ad86a451118b4db",
+      "title": {
+        "en": "Fixes: scenes back to the base with one tap, DSP monitor in any language",
+        "pt-BR": "Correções: cenas voltam à base com um toque, monitor do DSP em qualquer idioma"
+      },
+      "highlights": {
+        "en": [
+          "Fixed: with a controller that alternates 127 and 0 on each press (latch, like the Chocolate Plus), going back to the base took up to four taps. GP-Snap LT now detects the controller type: one tap plays the scene, the next goes back to the base.",
+          "Fixed: with the pedal in a language other than English, the DSP monitor showed only the blue box, without the text. The PRE 2 labels are back too.",
+          "Thanks to @gabrieloliv3_ and @gadielbmlima for the feedback behind these fixes.",
+          "Everything else as in 0.1.4a1: scenes, deletion, CTRLs, scene mode and banks by MIDI, and everything from GP-Snap 1.0.0."
+        ],
+        "pt-BR": [
+          "Corrigido: com um controlador que alterna 127 e 0 a cada pisada (latch, como a Chocolate Plus), voltar à base levava até quatro toques. O GP-Snap LT agora reconhece o tipo do controlador: um toque chama a cena, o seguinte volta à base.",
+          "Corrigido: com o pedal num idioma que não é o inglês, o monitor do DSP mostrava só o quadro azul, sem o texto. Os rótulos do PRE 2 também voltam.",
+          "Obrigado a @gabrieloliv3_ e @gadielbmlima pelo feedback que levou a estas correções.",
+          "O resto igual à 0.1.4a1: cenas, apagar, CTRLs, modo cena e bancos pelo MIDI, e tudo do GP-Snap 1.0.0."
+        ]
+      },
+      "emulator": {
+        "en": "Boots from scratch on the GP-200LT emulator; scenes by MIDI with momentary, latch and trigger controllers; the DSP monitor in Spanish on the Patch and Signal Chain displays.",
+        "pt-BR": "Liga do zero no emulador da GP-200LT; cenas por MIDI com controlador momentâneo, latch e trigger; o monitor do DSP em espanhol nos Display Patch e Signal Chain."
+      },
+      "notice": {
+        "en": "Alpha, not tested on a GP-200LT yet: it only ran on the emulator. Keep the official firmware at hand to go back.",
+        "pt-BR": "Alpha, ainda não testada numa GP-200LT: só rodou no emulador. Tenha o firmware oficial à mão para voltar."
+      }
+    },
+    {
       "version": "0.1.4a1",
       "name": null,
       "date": "2026-12-13",
