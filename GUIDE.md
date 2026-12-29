@@ -143,9 +143,10 @@ fica verde, mas a seta continua apagada.
 
 ### Editor de cenas no computador
 
-No Windows, uma versão do [VLTN Tone Studio](https://github.com/GrooveGurus/VLTN-Tone-Studio/releases/latest), editor
-de código aberto da comunidade, lê e grava as cenas, os CTRLs de cada cena e os ajustes do GP-Snap. O editor de PC da
-Valeton continua reconhecendo o pedal; com uma cena tocando, ele mostra o efeito da cena.
+No Windows, no macOS e no Linux, uma versão do [VLTN Tone
+Studio](https://github.com/GrooveGurus/VLTN-Tone-Studio/releases/latest), editor de código aberto da comunidade, lê
+e grava as cenas, os CTRLs de cada cena e os ajustes do GP-Snap. O editor de PC da Valeton continua reconhecendo o
+pedal; com uma cena tocando, ele mostra o efeito da cena.
 
 <a id="limites"></a>
 
@@ -323,9 +324,10 @@ box turns green but the arrow stays off.
 
 ### Scene editor on your computer
 
-On Windows, a version of [VLTN Tone Studio](https://github.com/GrooveGurus/VLTN-Tone-Studio/releases/latest), an
-open-source community editor, reads and writes the scenes, each scene's CTRLs and GP-Snap's settings. Valeton's PC
-editor still recognizes the pedal; with a scene playing, it shows the scene's effect.
+On Windows, macOS and Linux, a version of [VLTN Tone
+Studio](https://github.com/GrooveGurus/VLTN-Tone-Studio/releases/latest), an open-source community editor, reads and
+writes the scenes, each scene's CTRLs and GP-Snap's settings. Valeton's PC editor still recognizes the pedal; with a
+scene playing, it shows the scene's effect.
 
 <a id="limits"></a>
 
